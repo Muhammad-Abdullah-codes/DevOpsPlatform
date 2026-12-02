@@ -1,0 +1,46 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Claude Code personal files ---
+CLAUDE.local.md
+.claude/settings.local.json
+
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+coverage/
+dist/
+build/
+.vite/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- MkDocs ---
+docs-venv/
+site/
+
+# --- Terraform (state and variable files can hold secrets) ---
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+terraform.tfvars
+*.auto.tfvars
+*.tfplan
+
+# --- Kubernetes ---
+kubeconfig*
+
+# --- OS / editor ---
+Thumbs.db
+.DS_Store
