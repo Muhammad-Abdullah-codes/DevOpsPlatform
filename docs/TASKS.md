@@ -398,7 +398,7 @@ Completion: **teams are isolated, and staging and production work.**
 
 - [ ] **T-16.1** Platform permission matrix (St20 20.5, St22 22.5).
   - **Done when:** a Supertest suite automates all 7 isolation experiments (TESTING §4) and passes, and every protected route is confirmed to have 401 and 403 tests.
-- [ ] **T-16.2** Kubernetes RBAC (St20 20.4).
+- [x] **T-16.2** Kubernetes RBAC (St20 20.4).
   - ServiceAccounts, Roles and RoleBindings per team namespace in `kubernetes/`. No cluster-admin.
   - **Done when:** `kubectl auth can-i` shows the Alpha identity allowed in `alpha-*` and denied in `beta-*`, and the same in reverse for Beta.
 - [x] **T-16.3** Production namespaces and values (St21 21.1, 21.2).
