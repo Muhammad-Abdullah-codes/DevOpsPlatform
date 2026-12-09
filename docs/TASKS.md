@@ -127,7 +127,7 @@ Completion: **teams and members work.**
     - an Admin cannot demote or deactivate themself.
 - [x] **T-5.2** Teams API.
   - **Done when:** the Admin creates teams. A non-Admin creating a team gets 403. `GET /api/teams` returns only the caller's teams for non-Admins.
-- [ ] **T-5.3** Team members API.
+- [x] **T-5.3** Team members API.
   - `GET`, `POST` (body `{ userId, role }`), `PATCH` (Admin only) and `DELETE` on `/api/teams/:teamId/members`, with the membership rules in API.md §3.
   - **Done when:** Supertest shows:
     - the Admin adds a user as `Team Lead` and as `Developer`, and changes a role;
