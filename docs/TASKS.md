@@ -73,7 +73,7 @@ Completion: **data is saved and retrieved.**
 - [x] **T-3.2** Finalise the data model design (St2 2.2, Ph4 4.5).
   - Define the columns, types, primary and foreign keys, unique and check constraints, timestamps and indexes for all 11 tables in DATA_MODEL.md. Include the ER diagram.
   - **Done when:** the user approves the updated DATA_MODEL.md.
-- [ ] **T-3.3** Write `database/schema.sql` (Ph4 4.5).
+- [x] **T-3.3** Write `database/schema.sql` (Ph4 4.5).
   - Decide PD-16 (how schema changes are applied later).
   - **Done when:** applying it to an empty `devops_platform` (via `docker compose exec postgres psql ...`) gives no errors, and `\dt` lists exactly 11 tables.
 - [ ] **T-3.4** Database connection (Ph4 4.4).

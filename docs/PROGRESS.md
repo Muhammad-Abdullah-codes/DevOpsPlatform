@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -22,6 +22,7 @@
   - T-2.1 (PD-1): Pinned backend dependencies (Express 5.3.0, TypeScript 7.0.2, pg 8.23.1, bcrypt 6.0.0, jsonwebtoken 9.0.3, zod 4.6.7, helmet 9.0.0, express-rate-limit 8.7.5, cors 2.8.6, dotenv 18.0.10, axios 1.22.0, simple-git 4.3.0, vitest 5.1.2, supertest 7.3.2, tsx 4.23.15, nodemon 3.1.14) and `@types/*` packages.
   - T-2.3: Created `backend/.env` from `.env.example` with placeholder values (`change-me`); replace placeholders before production/GitHub use. Verified gitignored.
   - T-3.1 (PD-1): Pinned PostgreSQL image `postgres:16.8-alpine` in `docker-compose.yml` and created gitignored root `.env` from `.env.example` with placeholder credentials (`devops` / `change-me` / `devops_platform`).
+  - T-3.3 (PD-16): Chose canonical `database/schema.sql` + optional numbered `database/migrations/` SQL files without ORM in proposed ADR `docs/decisions/0012-schema-change-policy.md`.
   - T-6.1 (PD-1): Pinned Node template dependencies (`express` 5.3.0, `vitest` 5.1.2, `supertest` 7.3.2).
   - T-6.2 (PD-17): Chose Python 3.12 (`3.12.10` locally) in proposed ADR `docs/decisions/0010-python-version.md`; pinned `fastapi==0.166.0`, `uvicorn==0.56.0`, `pytest==9.2.0`, `httpx==0.29.0`.
   - T-6.3 (PD-4): Chose `{{TOKEN}}` syntax (`{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`) in proposed ADR `docs/decisions/0011-template-placeholders.md`.
@@ -37,8 +38,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P3 (PostgreSQL). **Last completed:** T-3.2. **Next task:** T-3.3, write `database/schema.sql`.
-- **Tasks done:** 22 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P3 (PostgreSQL). **Last completed:** T-3.3. **Next task:** T-3.4, database connection.
+- **Tasks done:** 23 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -53,6 +54,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-3.3 Write `database/schema.sql`
+- Done: Removed `database/.gitkeep`, wrote `database/schema.sql` implementing all 11 tables, constraints, indexes, `set_updated_at()` triggers, and the `audit_logs` append-only trigger, and wrote proposed ADR 0012 for PD-16.
+- Files: `database/schema.sql`, `docs/decisions/0012-schema-change-policy.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `Get-Content -Raw database\schema.sql | docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U devops -d devops_platform` -> 0 errors; `\dt` listed all 11 tables (`audit_logs`, `deployments`, `environments`, `project_jobs`, `projects`, `repositories`, `security_scans`, `team_members`, `teams`, `templates`, `users`).
+- Decisions/ADRs: `docs/decisions/0012-schema-change-policy.md` (PD-16, Proposed — chosen during autonomous run, needs review).
+- Notes for next session: Start T-3.4 (`backend/src/config/database.ts` and `/api/health` DB status + TC-12 rehearsal).
 
 ### 2026-12-09: T-3.2 Finalise the data model design
 - Done: Finalised exact PostgreSQL column types, `CHECK` and `UNIQUE` constraints, foreign keys, indexes (including partial unique index on active `project_jobs`), `users.token_version`, and the `BEFORE UPDATE OR DELETE` immutability trigger for `audit_logs` in `docs/DATA_MODEL.md` (pre-approved by user).
