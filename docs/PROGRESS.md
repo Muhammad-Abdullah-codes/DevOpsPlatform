@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P5 (Team management). **Last completed:** T-5.1. **Next task:** T-5.2, Teams API.
-- **Tasks done:** 32 of 113. **Priorities done:** 4 of 17.
+- **Priority:** P5 (Team management). **Last completed:** T-5.2. **Next task:** T-5.3, Team members API.
+- **Tasks done:** 33 of 113. **Priorities done:** 4 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-5.2 Teams API
+- Done: Implemented `GET/POST /api/teams` and `GET/PATCH /api/teams/:teamId` in `teamService.ts`, `teamController.ts`, and `teamRoutes.ts` (Admin creates/updates/lists all; non-Admins see only their own teams; non-members get 403 on team details; 409 on duplicate team name; audit logged) and Supertest tests in `teams.test.ts`.
+- Files: `backend/src/services/teamService.ts`, `backend/src/controllers/teamController.ts`, `backend/src/routes/teamRoutes.ts`, `backend/src/routes/teams.test.ts`, `backend/src/app.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 10 test files / 40 tests passed.
+- Decisions/ADRs: none
+- Notes for next session: Start T-5.3 (Team members API with ADR 0007 membership rules and TC-06 rehearsal).
 
 ### 2026-12-09: T-5.1 Users API
 - Done: Implemented `GET/POST /api/users` and `GET/PATCH /api/users/:userId` in `userService.ts`, `userController.ts`, and `userRoutes.ts` with ADR 0007 RBAC (Admin full CRUD, Team Lead reduced active list, Developer 403, self-demotion/deactivation guard, 409 duplicate email, audit logging) and Supertest tests in `users.test.ts`.

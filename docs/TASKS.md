@@ -125,7 +125,7 @@ Completion: **teams and members work.**
     - a Team Lead gets only the reduced user list (`id`, `name`, `email`);
     - Developers get 403 on the list, and non-Admins get 403 on create and patch;
     - an Admin cannot demote or deactivate themself.
-- [ ] **T-5.2** Teams API.
+- [x] **T-5.2** Teams API.
   - **Done when:** the Admin creates teams. A non-Admin creating a team gets 403. `GET /api/teams` returns only the caller's teams for non-Admins.
 - [ ] **T-5.3** Team members API.
   - `GET`, `POST` (body `{ userId, role }`), `PATCH` (Admin only) and `DELETE` on `/api/teams/:teamId/members`, with the membership rules in API.md §3.
