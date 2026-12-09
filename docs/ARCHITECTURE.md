@@ -61,8 +61,8 @@ Versions are not given by the guide. Each version is **pinned and recorded here 
 | Portal | React + TypeScript, Vite (`react-ts` template), React Router, Axios, Lucide (`lucide-react`) | React `19.3.1`, TypeScript `7.0.2`, Vite `8.4.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0` |
 | Backend | Node.js, Express, TypeScript, `tsx`, `nodemon`, `pg`, `bcrypt`, `jsonwebtoken`, `zod`, `helmet`, `express-rate-limit`, `cors`, `dotenv`, `axios`, `simple-git` | Node.js `v22.22.2`, Express `5.3.0`, TypeScript `7.0.2`, `tsx` `4.23.15`, `nodemon` `3.1.14`, `pg` `8.23.1`, `bcrypt` `6.0.0`, `jsonwebtoken` `9.0.3`, `zod` `4.6.7`, `helmet` `9.0.0`, `express-rate-limit` `8.7.5`, `cors` `2.8.6`, `dotenv` `18.0.10`, `axios` `1.22.0`, `simple-git` `4.3.0` |
 | Database | PostgreSQL (Docker Compose, named volume) | PD-1, set in T-3.1 |
-| Tests | Vitest, Supertest, React Testing Library, pytest | Vitest `5.1.2`, Supertest `7.3.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`; pytest set in T-6.2 |
-| Templates | Node.js + Express (JavaScript); Python + FastAPI | Node.js `v22.22.2` + Express `5.3.0` (T-6.1); Python set in T-6.2 (PD-17) |
+| Tests | Vitest, Supertest, React Testing Library, pytest | Vitest `5.1.2`, Supertest `7.3.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`, pytest `9.2.0` |
+| Templates | Node.js + Express (JavaScript); Python + FastAPI | Node.js `v22.22.2` + Express `5.3.0` (T-6.1); Python `3.12.10` + FastAPI `0.166.0` + Uvicorn `0.56.0` (T-6.2, ADR 0010) |
 | Containers | Docker Desktop, Dockerfiles inside each template | set in T-8.1, T-8.2 |
 | CI/CD | GitHub Actions (`ci.yml`, `release.yml`), GHCR, Trivy (`aquasecurity/trivy-action` pinned to a release or commit SHA) | set in T-9.1, T-10.2 |
 | Kubernetes | kind (local), Amazon EKS (cloud), kubectl, Helm | set in T-11.1 |

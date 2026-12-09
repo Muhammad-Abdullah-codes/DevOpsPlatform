@@ -154,7 +154,7 @@ Completion: **applications can be generated.**
     - `tests/health.test.js`: Vitest + Supertest importing `app.js` directly, with no listening server;
     - `package.json` and `README.md`.
   - **Done when:** `npm test` passes in `templates/node-template` without opening port 3000, and `npm start` serves http://localhost:3000/health.
-- [ ] **T-6.2** Python template (Ph5 5.2).
+- [x] **T-6.2** Python template (Ph5 5.2).
   - Create `app/main.py` (FastAPI, port 8001, `/health`, `/api/info`), `tests/test_health.py`, `requirements.txt` and `README.md`. Decide PD-17.
   - **Done when:** `pytest` passes, and Uvicorn serves http://localhost:8001/health.
 - [ ] **T-6.3** Template placeholders.

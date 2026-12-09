@@ -10,7 +10,7 @@ Source: guide Steps 3.6 Testing, 4.6 Testing, 7.5, 13.5, 14.4, 15.4, 17.6, 20.5,
 | Backend units (`backend/`) | Vitest | `cd backend; npm test` |
 | Backend HTTP and integration | Supertest (imports `app` from `src/app.ts`) | Same as backend |
 | Node template | Vitest + Supertest (`tests/health.test.js` imports `src/app.js`; no listening server) | `cd templates/node-template; npm test` |
-| Python template | pytest (`tests/test_health.py`) | `pytest`, set in T-6.2 |
+| Python template | pytest (`tests/test_health.py`) | `cd templates/python-template; .\.venv\Scripts\pytest.exe` |
 | Manual API checks | VS Code REST Client or Postman (Step 4.6), or `Invoke-RestMethod` | — |
 
 ## 2. What must be tested

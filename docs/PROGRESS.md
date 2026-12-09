@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
@@ -18,17 +18,19 @@
   - T-2.1 (PD-1): Pinned backend dependencies (Express 5.3.0, TypeScript 7.0.2, pg 8.23.1, bcrypt 6.0.0, jsonwebtoken 9.0.3, zod 4.6.7, helmet 9.0.0, express-rate-limit 8.7.5, cors 2.8.6, dotenv 18.0.10, axios 1.22.0, simple-git 4.3.0, vitest 5.1.2, supertest 7.3.2, tsx 4.23.15, nodemon 3.1.14) and `@types/*` packages.
   - T-2.3: Created `backend/.env` from `.env.example` with placeholder values (`change-me`); replace placeholders before using PostgreSQL/auth/GitHub App. Verified gitignored.
   - T-6.1 (PD-1): Pinned Node template dependencies (`express` 5.3.0, `vitest` 5.1.2, `supertest` 7.3.2).
+  - T-6.2 (PD-17): Chose Python 3.12 (`3.12.10` locally) in proposed ADR `docs/decisions/0010-python-version.md`; pinned `fastapi==0.166.0`, `uvicorn==0.56.0`, `pytest==9.2.0`, `httpx==0.29.0`.
 - **Versions installed:**
-  - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`
+  - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`, Python `3.12.10`
   - Frontend: React `19.3.1`, Vite `8.4.2`, TypeScript `7.0.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0`, Vitest `5.1.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`
   - Backend: Express `5.3.0`, TypeScript `7.0.2`, `pg` `8.23.1`, `bcrypt` `6.0.0`, `jsonwebtoken` `9.0.3`, `zod` `4.6.7`, `helmet` `9.0.0`, `express-rate-limit` `8.7.5`, `cors` `2.8.6`, `dotenv` `18.0.10`, `axios` `1.22.0`, `simple-git` `4.3.0`, Vitest `5.1.2`, Supertest `7.3.2`, `tsx` `4.23.15`, `nodemon` `3.1.14`
   - Node template: Express `5.3.0`, Vitest `5.1.2`, Supertest `7.3.2`
+  - Python template: Python `3.12.10`, FastAPI `0.166.0`, Uvicorn `0.56.0`, pytest `9.2.0`, httpx `0.29.0` (in gitignored `.venv`)
 - **Services required to run:** Docker Desktop (not currently running).
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P6 (Project templates; P3-P5 blocked by Docker Desktop daemon). **Last completed:** T-6.1. **Next task:** T-6.2, Python template.
-- **Tasks done:** 12 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P6 (Project templates; P3-P5 blocked by Docker Desktop daemon). **Last completed:** T-6.2. **Next task:** T-6.3, template placeholders.
+- **Tasks done:** 13 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -43,6 +45,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-6.2 Python template
+- Done: Created `templates/python-template` (`app/main.py`, `app/__init__.py`, `tests/test_health.py`, `requirements.txt`, `pytest.ini`, `README.md`) with FastAPI on port 8001, created gitignored `.venv` with pinned packages, and wrote proposed ADR 0010 for PD-17.
+- Files: `templates/python-template/*`, `docs/decisions/0010-python-version.md`, `docs/ARCHITECTURE.md`, `docs/TESTING.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd templates/python-template; .\.venv\Scripts\pytest.exe` -> 2 passed; Uvicorn on port 8001 -> `GET http://localhost:8001/health` returned `{"status":"ok","service":"python-template"}` and `/api/info` returned 200.
+- Decisions/ADRs: `docs/decisions/0010-python-version.md` (PD-17, Proposed — chosen during autonomous run, needs review).
+- Notes for next session: Start T-6.3 (template placeholders + PD-4 ADR).
 
 ### 2026-12-09: T-6.1 Node.js template
 - Done: Created `templates/node-template` (`src/app.js`, `src/server.js`, `tests/health.test.js`, `package.json`, `README.md`) following CONVENTIONS §4 and ADR 0009 (app/server split so tests never open port 3000). Skipped P3-P5 because Docker Desktop daemon is stopped.
