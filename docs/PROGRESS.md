@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -24,6 +24,7 @@
   - T-3.1 (PD-1): Pinned PostgreSQL image `postgres:16.8-alpine` in `docker-compose.yml` and created gitignored root `.env` from `.env.example` with placeholder credentials (`devops` / `change-me` / `devops_platform`).
   - T-3.3 (PD-16): Chose canonical `database/schema.sql` + optional numbered `database/migrations/` SQL files without ORM in proposed ADR `docs/decisions/0012-schema-change-policy.md`.
   - T-3.4: Normalized `@localhost:` to `@127.0.0.1:` in `backend/src/config/database.ts` to avoid Windows Node 22 + Docker Desktop IPv6 (`::1`) relay timeouts.
+  - T-4.1 (PD-3): Chose env-var CLI script `backend/src/utils/seedAdmin.ts` (`npm run seed:admin`, bcrypt cost 12, idempotent) in proposed ADR `docs/decisions/0013-admin-seed-procedure.md`. Seeded local Admin `admin@devops-platform.local` (no password committed or logged).
   - T-6.1 (PD-1): Pinned Node template dependencies (`express` 5.3.0, `vitest` 5.1.2, `supertest` 7.3.2).
   - T-6.2 (PD-17): Chose Python 3.12 (`3.12.10` locally) in proposed ADR `docs/decisions/0010-python-version.md`; pinned `fastapi==0.166.0`, `uvicorn==0.56.0`, `pytest==9.2.0`, `httpx==0.29.0`.
   - T-6.3 (PD-4): Chose `{{TOKEN}}` syntax (`{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`) in proposed ADR `docs/decisions/0011-template-placeholders.md`.
@@ -39,8 +40,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P4 (Authentication). **Last completed:** T-3.5 (P3 complete). **Next task:** T-4.1, secure Admin seed/setup procedure.
-- **Tasks done:** 25 of 113. **Priorities done:** 3 of 17.
+- **Priority:** P4 (Authentication). **Last completed:** T-4.1. **Next task:** T-4.2, login.
+- **Tasks done:** 26 of 113. **Priorities done:** 3 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -55,6 +56,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-4.1 Secure Admin seed/setup procedure
+- Done: Decided PD-3 in proposed ADR 0013, updated `.env.example`, implemented idempotent `backend/src/utils/seedAdmin.ts` (`npm run seed:admin`, bcrypt cost 12) and tests in `seedAdmin.test.ts`.
+- Files: `backend/src/utils/seedAdmin.ts`, `backend/src/utils/seedAdmin.test.ts`, `backend/package.json`, `.env.example`, `docs/decisions/0013-admin-seed-procedure.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: Ran `npm run seed:admin` twice -> created `admin@devops-platform.local` once and skipped on second run; `psql` confirmed 1 Admin row with `$2b$` hash; `cd backend; npx tsc --noEmit; npm test` -> 5 test files / 15 tests passed.
+- Decisions/ADRs: `docs/decisions/0013-admin-seed-procedure.md` (PD-3, Proposed — chosen during autonomous run, needs review).
+- Notes for next session: Start T-4.2 (decide PD-2 in ADR 0008, add `authController.ts` and `POST /api/auth/login`).
 
 ### 2026-12-09: T-3.5 Seed the reference data
 - Done: Created idempotent `database/seed.sql` seeding `templates` (`node-template`, `python-template`) and `environments` (`staging`, `production`), applied it to `devops_platform`, and added PostgreSQL integration tests in `backend/src/config/database.test.ts` (including `audit_logs` immutability trigger verification). P3 complete.

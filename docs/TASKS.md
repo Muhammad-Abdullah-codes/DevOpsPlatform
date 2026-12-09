@@ -87,7 +87,7 @@ Completion: **data is saved and retrieved.**
 Guide: St20 20.2, 20.3, St2 2.3. Requirements: FR-1, FR-13, FR-14, FR-20. ADR 0004.
 Completion: **users can log in.**
 
-- [ ] **T-4.1** Secure Admin seed/setup procedure.
+- [x] **T-4.1** Secure Admin seed/setup procedure.
   - Decide PD-3 first.
   - **Done when:** the procedure creates exactly one user with `platform_role = Admin` and a bcrypt hash. Re-running it does not create a duplicate. No password appears in git, the logs or `schema.sql`.
 - [ ] **T-4.2** Login (St20 20.2).
