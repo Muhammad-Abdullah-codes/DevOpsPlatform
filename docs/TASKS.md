@@ -147,7 +147,7 @@ Completion: **teams and members work.**
 Guide: Ph5/St4 5.1 to 5.4. Requirements: FR-3, FR-4.
 Completion: **applications can be generated.**
 
-- [ ] **T-6.1** Node.js template (Ph5 5.1).
+- [x] **T-6.1** Node.js template (Ph5 5.1).
   - Create:
     - `src/app.js`: exports the Express app with `GET /health` and `GET /api/info`, and **does not listen**;
     - `src/server.js`: imports `app.js` and listens on `PORT` (default 3000);
