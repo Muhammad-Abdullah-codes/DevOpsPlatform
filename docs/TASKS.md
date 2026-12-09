@@ -281,7 +281,7 @@ Completion: **security scans work, and CRITICAL/HIGH findings block publishing.*
 Guide: Ph10/St9 10.1 to 10.3, 10.5. Requirement: FR-9.
 Completion: **applications deploy locally.**
 
-- [ ] **T-11.1** Install the tools and the cluster.
+- [x] **T-11.1** Install the tools and the cluster.
   - Install kubectl, kind and Helm (pin the versions), and create the kind cluster (PD-15).
   - **Done when:** `kubectl get nodes` shows the node `Ready`.
 - [ ] **T-11.2** Namespaces (Ph10 10.2).
