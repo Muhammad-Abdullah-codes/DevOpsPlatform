@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P4 (Authentication). **Last completed:** T-4.3. **Next task:** T-4.4, authorisation.
-- **Tasks done:** 28 of 113. **Priorities done:** 3 of 17.
+- **Priority:** P4 (Authentication). **Last completed:** T-4.4. **Next task:** T-4.5, audit logging.
+- **Tasks done:** 29 of 113. **Priorities done:** 3 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-4.4 Authorisation
+- Done: Implemented `backend/src/middleware/authorize.ts` (`requireAdmin`, `getTeamMembershipRole`, `isTeamLeadOfAnyTeam`, `requireTeamRole`) enforcing ADR 0007 (DB-backed current team membership and role on every team-scoped request), plus Supertest tests in `authorize.test.ts`.
+- Files: `backend/src/middleware/authorize.ts`, `backend/src/middleware/authorize.test.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 7 test files / 31 tests passed (non-Admin 403, non-member 403, Developer on Lead op 403, cross-team role 403, removed member immediately 403 with same JWT, Admin allowed).
+- Decisions/ADRs: none
+- Notes for next session: Start T-4.5 (audit logging for login/logout/failed login + `GET /api/audit-logs`).
 
 ### 2026-12-09: T-4.3 Token validation
 - Done: Added `middleware/authenticate.ts` (loads user from DB on every request, checks `is_active` and `token_version`), `GET /api/auth/me`, and `POST /api/auth/logout` (increments `users.token_version`, returns 204), plus Supertest tests.

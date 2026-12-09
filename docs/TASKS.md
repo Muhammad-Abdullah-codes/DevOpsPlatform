@@ -99,7 +99,7 @@ Completion: **users can log in.**
   - The `authenticate` middleware loads the user from the DB on every request.
   - **Done when:** Supertest shows that no token, a malformed token, an expired token or a deactivated user each return 401 (TC-08), and that a valid token reaches `/me`.
   - **Also:** a test reuses a token after `POST /api/auth/logout`. It expects 401 if PD-2 chose server-side revocation; otherwise it asserts the documented accepted behaviour from ADR 0008.
-- [ ] **T-4.4** Authorisation (St20 20.3).
+- [x] **T-4.4** Authorisation (St20 20.3).
   - Create `middleware/authorize.ts` for the platform-role check (Admin), plus a team-context helper. The helper resolves the resource's owning team and reads the caller's **current** `team_members.membership_role` from the DB (ADR 0007).
   - **Done when:** unit and Supertest tests show:
     - a non-Admin on an Admin-only route gets 403;
