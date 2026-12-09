@@ -293,7 +293,7 @@ Completion: **applications deploy locally.**
 - [x] **T-11.4** `inventory-management` manifests.
   - The same as T-11.3, in `beta-staging` on port 8001.
   - **Done when:** the pod is `Ready`, and `/health` is served via port-forward.
-- [ ] **T-11.5** Self-healing checks.
+- [x] **T-11.5** Self-healing checks.
   - **Done when:** deleting a pod creates a replacement (TC-01), and a wrong probe port makes the pod fail its health check (TC-02). Revert the wrong port afterwards.
 
 ## P12: Helm

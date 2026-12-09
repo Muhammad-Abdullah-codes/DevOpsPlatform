@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P11 (Kubernetes local, kind). **Last completed:** T-11.4. **Next task:** T-11.5, self-healing checks.
-- **Tasks done:** 46 of 113. **Priorities done:** 7 of 17.
+- **Priority:** P12 (Helm). **Last completed:** T-11.5 (P11 complete). **Next task:** T-12.1, Chart `helm/application`.
+- **Tasks done:** 47 of 113. **Priorities done:** 8 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-11.5 Self-healing checks
+- Done: Rehearsed TC-01 (pod deletion recovery) and TC-02 (invalid readiness probe port failure + revert) on `customer-management` in `alpha-staging`. P11 complete.
+- Files: `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: TC-01: deleted `customer-management-6fb8f54c45-hh9sp` -> Kubernetes replaced it with `customer-management-6fb8f54c45-mgk6w` (`1/1 Running`). TC-02: patched readinessProbe port to `9999` -> new pod stayed `0/1 Running` with `Unhealthy: Readiness probe failed ... connection refused`; reverted via `kubectl apply -f kubernetes/customer-management.yaml` -> `1/1 Running`.
+- Decisions/ADRs: none
+- Notes for next session: Start P12 with T-12.1 (`helm/application` reusable chart).
 
 ### 2026-12-09: T-11.4 `inventory-management` manifests
 - Done: Created `kubernetes/inventory-management.yaml` (ConfigMap, Deployment with non-root `runAsUser: 10001`, secretRef, resource requests/limits, readiness & liveness probes on `/health:8001`, Service) in `beta-staging`, loaded `inventory-management:local` into kind, and deployed.
