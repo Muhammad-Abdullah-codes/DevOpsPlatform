@@ -22,7 +22,9 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (testUserId) {
-    await pool.query('DELETE FROM users WHERE id = $1', [testUserId])
+    await pool.query('UPDATE users SET is_active = FALSE WHERE id = $1', [
+      testUserId,
+    ])
   }
 })
 

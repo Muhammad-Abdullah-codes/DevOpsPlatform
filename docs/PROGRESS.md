@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P4 (Authentication). **Last completed:** T-4.4. **Next task:** T-4.5, audit logging.
-- **Tasks done:** 29 of 113. **Priorities done:** 3 of 17.
+- **Priority:** P4 (Authentication). **Last completed:** T-4.5. **Next task:** T-4.6, frontend login.
+- **Tasks done:** 30 of 113. **Priorities done:** 3 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-4.5 Audit logging
+- Done: Added `services/auditService.ts`, wired `login`, `login_failed`, and `logout` audit recording in `authService.ts` (never storing passwords or tokens), added `GET /api/audit-logs` (Admin only), and added Supertest tests in `routes/audit.test.ts`.
+- Files: `backend/src/services/auditService.ts`, `backend/src/services/authService.ts`, `backend/src/controllers/auditController.ts`, `backend/src/routes/auditRoutes.ts`, `backend/src/routes/audit.test.ts`, `backend/src/routes/auth.test.ts`, `backend/src/utils/seedAdmin.test.ts`, `backend/src/app.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 8 test files / 33 tests passed (401 no token, 403 non-Admin, `login`/`login_failed`/`logout` recorded and returned to Admin without secrets).
+- Decisions/ADRs: none
+- Notes for next session: Start T-4.6 (frontend login, auth context, Axios bearer header, protected routes, logout, PD-2 token storage).
 
 ### 2026-12-09: T-4.4 Authorisation
 - Done: Implemented `backend/src/middleware/authorize.ts` (`requireAdmin`, `getTeamMembershipRole`, `isTeamLeadOfAnyTeam`, `requireTeamRole`) enforcing ADR 0007 (DB-backed current team membership and role on every team-scoped request), plus Supertest tests in `authorize.test.ts`.

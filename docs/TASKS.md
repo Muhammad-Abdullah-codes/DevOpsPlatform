@@ -108,7 +108,7 @@ Completion: **users can log in.**
     - a role held in another team does not grant access;
     - a member removed in the DB gets 403 on the next request with the same JWT;
     - Admin is allowed.
-- [ ] **T-4.5** Audit logging.
+- [x] **T-4.5** Audit logging.
   - Log login, logout and failed login to `audit_logs`, and add `GET /api/audit-logs` (Admin).
   - **Done when:** the tests show rows written for each action, and a non-Admin gets 403 on `/api/audit-logs`.
 - [ ] **T-4.6** Frontend login.

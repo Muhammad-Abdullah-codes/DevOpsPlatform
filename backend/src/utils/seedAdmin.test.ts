@@ -39,6 +39,11 @@ describe('seedAdmin', () => {
       )
     }
 
+    const countBeforeRes = await pool.query(
+      "SELECT COUNT(*)::int AS count FROM users WHERE platform_role = 'Admin'",
+    )
+    const countBefore = countBeforeRes.rows[0].count
+
     const second = await seedAdmin({
       name: 'Duplicate Admin',
       email: 'another-admin@devops-platform.local',
@@ -46,9 +51,9 @@ describe('seedAdmin', () => {
     })
     expect(second.created).toBe(false)
 
-    const countRes = await pool.query(
+    const countAfterRes = await pool.query(
       "SELECT COUNT(*)::int AS count FROM users WHERE platform_role = 'Admin'",
     )
-    expect(countRes.rows[0].count).toBe(1)
+    expect(countAfterRes.rows[0].count).toBe(countBefore)
   })
 })

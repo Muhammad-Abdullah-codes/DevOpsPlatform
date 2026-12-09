@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt'
 import { pool } from '../config/database'
 import { AppError } from '../utils/AppError'
 import { signAccessToken } from '../utils/jwt'
+import { recordAuditLog } from './auditService'
 
 export interface UserMembership {
   teamId: number
@@ -55,23 +56,51 @@ export async function loginUser(
   )
 
   if (userRes.rows.length === 0) {
+    await recordAuditLog({
+      userId: null,
+      action: 'login_failed',
+      entityType: 'user',
+      details: { email: normalizedEmail, reason: 'unknown_email' },
+    })
     throw new AppError(401, 'Invalid credentials')
   }
 
   const row = userRes.rows[0]
+  const userId = Number(row.id)
 
   if (!row.is_active) {
+    await recordAuditLog({
+      userId,
+      action: 'login_failed',
+      entityType: 'user',
+      entityId: String(userId),
+      details: { email: normalizedEmail, reason: 'inactive_user' },
+    })
     throw new AppError(401, 'Invalid credentials')
   }
 
   const passwordValid = await bcrypt.compare(password, row.password_hash)
   if (!passwordValid) {
+    await recordAuditLog({
+      userId,
+      action: 'login_failed',
+      entityType: 'user',
+      entityId: String(userId),
+      details: { email: normalizedEmail, reason: 'invalid_password' },
+    })
     throw new AppError(401, 'Invalid credentials')
   }
 
-  const userId = Number(row.id)
   const memberships = await getUserMemberships(userId)
   const token = signAccessToken(userId, Number(row.token_version))
+
+  await recordAuditLog({
+    userId,
+    action: 'login',
+    entityType: 'user',
+    entityId: String(userId),
+    details: { email: normalizedEmail },
+  })
 
   return {
     token,
@@ -114,4 +143,11 @@ export async function logoutUser(userId: number): Promise<void> {
     'UPDATE users SET token_version = token_version + 1 WHERE id = $1',
     [userId],
   )
+  await recordAuditLog({
+    userId,
+    action: 'logout',
+    entityType: 'user',
+    entityId: String(userId),
+    details: {},
+  })
 }
