@@ -135,7 +135,7 @@ Completion: **teams and members work.**
     - an Alpha Team Lead gets 403 for adding with `"role": "Team Lead"`, changing or removing their own membership, removing another Team Lead, and any Beta operation (TC-06 rehearsal);
     - a Developer adding members gets 403;
     - a duplicate member returns 409.
-- [ ] **T-5.4** `Users.tsx` (Admin).
+- [x] **T-5.4** `Users.tsx` (Admin).
   - **Done when:** a user created in the UI appears in the list with the right platform role. A non-Admin does not see the page, and the API still returns 403.
 - [ ] **T-5.5** `Teams.tsx` and `TeamMembers.tsx`.
   - **Done when:** in the UI, the Admin creates a team and adds members as Team Lead or Developer. That team's Team Lead adds and removes Developers. The Team Lead role option is not offered to Team Leads, and the API still enforces this.
