@@ -21,7 +21,7 @@ Completion: **the portal opens and navigation works.**
 - [x] **T-1.1** Verify the development environment.
   - Run `node --version`, `npm --version`, `git --version`, `docker --version` and `docker compose version`. Docker Desktop must be running.
   - **Done when:** every command prints a version, and the versions are recorded in PROGRESS.md.
-- [ ] **T-1.2** Scaffold the Vite React + TypeScript app (Ph3 3.1).
+- [x] **T-1.2** Scaffold the Vite React + TypeScript app (Ph3 3.1).
   - Delete `frontend/.gitkeep` first, then run `npm create vite@latest frontend -- --template react-ts`.
   - In `frontend/`, run `npm install`, then `npm install axios react-router-dom lucide-react`.
   - Pin the versions in ARCHITECTURE §2 (PD-1).

@@ -58,7 +58,7 @@ Versions are not given by the guide. Each version is **pinned and recorded here 
 
 | Layer | Technology (guide) | Pinned version |
 | --- | --- | --- |
-| Portal | React + TypeScript, Vite (`react-ts` template), React Router, Axios, Lucide (`lucide-react`) | PD-1, set in T-1.2 |
+| Portal | React + TypeScript, Vite (`react-ts` template), React Router, Axios, Lucide (`lucide-react`) | React `19.3.1`, TypeScript `7.0.2`, Vite `8.4.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0` |
 | Backend | Node.js, Express, TypeScript, `tsx`, `nodemon`, `pg`, `bcrypt`, `jsonwebtoken`, `zod`, `helmet`, `express-rate-limit`, `cors`, `dotenv`, `axios`, `simple-git` | PD-1, set in T-2.1 |
 | Database | PostgreSQL (Docker Compose, named volume) | PD-1, set in T-3.1 |
 | Tests | Vitest, Supertest, React Testing Library, pytest | PD-1, set in T-1.3, T-2.1, T-6.1, T-6.2 |
