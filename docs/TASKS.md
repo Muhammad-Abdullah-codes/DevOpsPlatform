@@ -287,7 +287,7 @@ Completion: **applications deploy locally.**
 - [x] **T-11.2** Namespaces (Ph10 10.2).
   - Create the `devops-system`, `alpha-staging` and `beta-staging` manifests in `kubernetes/`.
   - **Done when:** `kubectl get ns` lists all three.
-- [ ] **T-11.3** `customer-management` manifests (Ph10 10.3).
+- [x] **T-11.3** `customer-management` manifests (Ph10 10.3).
   - Deployment, Service and ConfigMap with secret references, requests and limits, and readiness and liveness probes on `/health:3000`, in `alpha-staging`. Decide PD-6 (image pull).
   - **Done when:** the pod is `Ready`, and `kubectl port-forward` to it serves `/health`.
 - [ ] **T-11.4** `inventory-management` manifests.

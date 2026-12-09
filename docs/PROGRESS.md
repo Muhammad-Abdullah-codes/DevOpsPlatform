@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P11 (Kubernetes local, kind). **Last completed:** T-11.2. **Next task:** T-11.3, `customer-management` manifests.
-- **Tasks done:** 44 of 113. **Priorities done:** 7 of 17.
+- **Priority:** P11 (Kubernetes local, kind). **Last completed:** T-11.3. **Next task:** T-11.4, `inventory-management` manifests.
+- **Tasks done:** 45 of 113. **Priorities done:** 7 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-11.3 `customer-management` manifests
+- Done: Created `kubernetes/customer-management.yaml` (ConfigMap, Deployment with non-root `runAsUser: 1000`, secretRef, resource requests/limits, readiness & liveness probes on `/health:3000`, Service) in `alpha-staging`, wrote proposed ADR 0015 (PD-6), loaded `customer-management:local` into kind, and deployed.
+- Files: `kubernetes/customer-management.yaml`, `docs/decisions/0015-image-pull-strategy.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `kubectl rollout status deployment/customer-management -n alpha-staging` -> `successfully rolled out`; pod `1/1 Running`; `kubectl port-forward svc/customer-management 13000:3000 -n alpha-staging` -> `/health` returned `{"status":"ok","service":"{{PROJECT_NAME}}"}`.
+- Decisions/ADRs: `docs/decisions/0015-image-pull-strategy.md` (PD-6, Proposed — chosen during autonomous run, needs review).
+- Notes for next session: Start T-11.4 (`inventory-management` manifests in `beta-staging`).
 
 ### 2026-12-09: T-11.2 Namespaces
 - Done: Created `kubernetes/namespaces.yaml` for `devops-system`, `alpha-staging`, and `beta-staging` and applied it to `kind-devops-platform`.

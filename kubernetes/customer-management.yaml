@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: customer-management-config
+  namespace: alpha-staging
+  labels:
+    app: customer-management
+    team: alpha
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  APP_ENV: "staging"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customer-management
+  namespace: alpha-staging
+  labels:
+    app: customer-management
+    team: alpha
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customer-management
+  template:
+    metadata:
+      labels:
+        app: customer-management
+        team: alpha
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: customer-management
+          image: customer-management:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: customer-management-config
+            - secretRef:
+                name: customer-management-secrets
+                optional: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: customer-management
+  namespace: alpha-staging
+  labels:
+    app: customer-management
+    team: alpha
+spec:
+  selector:
+    app: customer-management
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP
