@@ -18,7 +18,7 @@ The plan follows guide **Part H §1, "Recommended implementation order"**, prior
 Guide: Ph3/St3 3.1 to 3.6. Requirement: FR-22 (shell for all FRs).
 Completion: **the portal opens and navigation works.**
 
-- [ ] **T-1.1** Verify the development environment.
+- [x] **T-1.1** Verify the development environment.
   - Run `node --version`, `npm --version`, `git --version`, `docker --version` and `docker compose version`. Docker Desktop must be running.
   - **Done when:** every command prints a version, and the versions are recorded in PROGRESS.md.
 - [ ] **T-1.2** Scaffold the Vite React + TypeScript app (Ph3 3.1).

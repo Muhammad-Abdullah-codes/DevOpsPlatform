@@ -1,11 +1,23 @@
 # Progress
 
+## Autonomous run (Antigravity)
+
+- **Tasks completed:** T-1.1
+- **Tasks skipped:** none yet
+- **Blockers:**
+  - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
+- **Needs review:**
+  - T-1.1: `node`, `npm`, `git`, `docker`, and `docker compose` all printed versions, meeting the "Done when" line, but Docker Desktop daemon itself is not running (recorded in Blockers above).
+- **Versions installed:**
+  - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`
+- **Services required to run:** Docker Desktop (not currently running).
+
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P1 (React frontend). **Last completed:** none. **Next task:** T-1.1, verify the development environment.
-- **Tasks done:** 0 of 113. **Priorities done:** 0 of 17.
-- **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02. This is not a plan task. `git init` has run; there is no commit yet (waiting for the user's review).
-- **Blockers:** none.
+- **Priority:** P1 (React frontend). **Last completed:** T-1.1. **Next task:** T-1.2, scaffold the Vite React + TypeScript app.
+- **Tasks done:** 1 of 113. **Priorities done:** 0 of 17.
+- **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
+- **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
 
 ## Log (newest first)
@@ -19,4 +31,9 @@
 - Notes for next session: ...
 -->
 
-_No tasks completed yet._
+### 2026-12-09: T-1.1 Verify the development environment
+- Done: Verified Node.js, npm, Git, Docker CLI, and Docker Compose versions and recorded them here.
+- Files: `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `node --version; npm.cmd --version; git --version; docker --version; docker compose version` -> `v22.22.2`, `11.14.1`, `git version 2.51.0.windows.1`, `Docker version 29.8.0, build 88096ef`, `Docker Compose version v5.5.1`. `docker info` failed because Docker Desktop daemon (`com.docker.service`) is stopped.
+- Decisions/ADRs: none
+- Notes for next session: Start T-1.2 (scaffold Vite React + TypeScript app in `frontend/`). Note Docker Desktop must be started by the user before P3 (T-3.1).
