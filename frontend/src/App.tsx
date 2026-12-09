@@ -1,4 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { ProtectedRoute } from './components/ProtectedRoute'
+import { AuthProvider } from './context/AuthContext'
 import { MainLayout } from './layouts/MainLayout'
 import { CreateProject } from './pages/CreateProject'
 import { Dashboard } from './pages/Dashboard'
@@ -18,19 +20,21 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/teams" element={<Teams />} />
-        <Route path="/teams/:teamId/members" element={<TeamMembers />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/new" element={<CreateProject />} />
-        <Route path="/projects/:projectId" element={<ProjectDetails />} />
-        <Route path="/deployments" element={<Deployments />} />
-        <Route path="/deployments/:deploymentId" element={<DeploymentDetails />} />
-        <Route path="/security" element={<Security />} />
-        <Route path="/monitoring" element={<Monitoring />} />
-        <Route path="/documentation" element={<Documentation />} />
-        <Route path="/users" element={<Users />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/teams" element={<Teams />} />
+          <Route path="/teams/:teamId/members" element={<TeamMembers />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/new" element={<CreateProject />} />
+          <Route path="/projects/:projectId" element={<ProjectDetails />} />
+          <Route path="/deployments" element={<Deployments />} />
+          <Route path="/deployments/:deploymentId" element={<DeploymentDetails />} />
+          <Route path="/security" element={<Security />} />
+          <Route path="/monitoring" element={<Monitoring />} />
+          <Route path="/documentation" element={<Documentation />} />
+          <Route path="/users" element={<Users />} />
+        </Route>
       </Route>
     </Routes>
   )
@@ -39,7 +43,9 @@ export function AppRoutes() {
 function App() {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
     </BrowserRouter>
   )
 }

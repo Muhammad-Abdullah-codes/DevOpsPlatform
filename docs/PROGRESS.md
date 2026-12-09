@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -25,7 +25,7 @@
   - T-3.3 (PD-16): Chose canonical `database/schema.sql` + optional numbered `database/migrations/` SQL files without ORM in proposed ADR `docs/decisions/0012-schema-change-policy.md`.
   - T-3.4: Normalized `@localhost:` to `@127.0.0.1:` in `backend/src/config/database.ts` to avoid Windows Node 22 + Docker Desktop IPv6 (`::1`) relay timeouts.
   - T-4.1 (PD-3): Chose env-var CLI script `backend/src/utils/seedAdmin.ts` (`npm run seed:admin`, bcrypt cost 12, idempotent) in proposed ADR `docs/decisions/0013-admin-seed-procedure.md`. Seeded local Admin `admin@devops-platform.local` (no password committed or logged).
-  - T-4.2 (PD-2): Chose ADR 0008 recommendation (`JWT_EXPIRES_IN=2h` + `users.token_version` server-side revocation); marked `docs/decisions/0008-token-lifetime-and-logout.md` as `Proposed — chosen during autonomous run, needs review`.
+  - T-4.2 (PD-2): Chose ADR 0008 recommendation (`JWT_EXPIRES_IN=2h` + `users.token_version` server-side revocation) and in T-4.6 chose `sessionStorage` (`devops_platform_token`) for frontend token storage; marked `docs/decisions/0008-token-lifetime-and-logout.md` as `Proposed — chosen during autonomous run, needs review`.
   - T-6.1 (PD-1): Pinned Node template dependencies (`express` 5.3.0, `vitest` 5.1.2, `supertest` 7.3.2).
   - T-6.2 (PD-17): Chose Python 3.12 (`3.12.10` locally) in proposed ADR `docs/decisions/0010-python-version.md`; pinned `fastapi==0.166.0`, `uvicorn==0.56.0`, `pytest==9.2.0`, `httpx==0.29.0`.
   - T-6.3 (PD-4): Chose `{{TOKEN}}` syntax (`{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`) in proposed ADR `docs/decisions/0011-template-placeholders.md`.
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P4 (Authentication). **Last completed:** T-4.5. **Next task:** T-4.6, frontend login.
-- **Tasks done:** 30 of 113. **Priorities done:** 3 of 17.
+- **Priority:** P5 (Team management). **Last completed:** T-4.6 (P4 complete). **Next task:** T-5.1, Users API.
+- **Tasks done:** 31 of 113. **Priorities done:** 4 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-4.6 Frontend login
+- Done: Implemented `AuthContext.tsx`, `ProtectedRoute.tsx`, Axios bearer interceptor (`sessionStorage` token storage, recorded in ADR 0008), `Login.tsx` form, Logout button in `MainLayout.tsx`, Admin-only sidebar section in `Sidebar.tsx`, and RTL tests in `App.test.tsx`. P4 complete.
+- Files: `frontend/src/services/api.ts`, `frontend/src/context/AuthContext.tsx`, `frontend/src/components/ProtectedRoute.tsx`, `frontend/src/components/Sidebar.tsx`, `frontend/src/layouts/MainLayout.tsx`, `frontend/src/pages/Login.tsx`, `frontend/src/App.tsx`, `frontend/src/App.test.tsx`, `frontend/src/index.css`, `docs/decisions/0008-token-lifetime-and-logout.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd frontend; npm test; npm run build` -> 2 test files / 5 tests passed (protected route redirects to `/login`, login reaches Dashboard, logout returns to `/login`, Admin sidebar navigation works), TypeScript + Vite build succeeded.
+- Decisions/ADRs: `docs/decisions/0008-token-lifetime-and-logout.md` updated with `sessionStorage` token storage (PD-2).
+- Notes for next session: Start P5 with T-5.1 (Users API).
 
 ### 2026-12-09: T-4.5 Audit logging
 - Done: Added `services/auditService.ts`, wired `login`, `login_failed`, and `logout` audit recording in `authService.ts` (never storing passwords or tokens), added `GET /api/audit-logs` (Admin only), and added Supertest tests in `routes/audit.test.ts`.

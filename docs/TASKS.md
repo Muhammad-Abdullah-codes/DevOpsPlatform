@@ -111,7 +111,7 @@ Completion: **users can log in.**
 - [x] **T-4.5** Audit logging.
   - Log login, logout and failed login to `audit_logs`, and add `GET /api/audit-logs` (Admin).
   - **Done when:** the tests show rows written for each action, and a non-Admin gets 403 on `/api/audit-logs`.
-- [ ] **T-4.6** Frontend login.
+- [x] **T-4.6** Frontend login.
   - Wire up `Login.tsx`, the auth context in `src/context/`, the Axios bearer header, protected routes and logout. Decide PD-2 (token storage).
   - **Done when:** the seeded Admin logs in and reaches the Dashboard. Logout returns to Login. Opening a protected URL while logged out redirects to Login. RTL tests cover the redirect.
 

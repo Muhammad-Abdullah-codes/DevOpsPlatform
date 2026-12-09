@@ -19,7 +19,7 @@ The guide requires JWT authentication and "logout" (Steps 1.4, 20.2) but does no
    - `POST /api/auth/logout` increments it, which logs out all of that user's sessions.
    - `authenticate` rejects tokens with an older version (401).
    - Deactivating a user also blocks their tokens (401).
-3. The portal also removes its stored token on logout (client-side removal).
+3. The portal also removes its stored token on logout (client-side removal). **Frontend token storage (T-4.6):** stored in `sessionStorage` (`devops_platform_token`) so closing the browser tab clears the token automatically.
 4. **Test (T-4.3):** reusing a token after logout returns **401**.
 
 ## Alternative to decide between

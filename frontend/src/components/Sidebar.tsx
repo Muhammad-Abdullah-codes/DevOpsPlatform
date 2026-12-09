@@ -10,8 +10,10 @@ import {
   Users,
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 export function Sidebar() {
+  const { user } = useAuth()
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `sidebar-link${isActive ? ' active' : ''}`
 
@@ -65,13 +67,15 @@ export function Sidebar() {
           <span>Documentation</span>
         </NavLink>
 
-        <div className="sidebar-section">
-          <div className="sidebar-section-label">Administration</div>
-          <NavLink to="/users" className={linkClass}>
-            <UserCog size={18} />
-            <span>Users</span>
-          </NavLink>
-        </div>
+        {user?.platformRole === 'Admin' && (
+          <div className="sidebar-section">
+            <div className="sidebar-section-label">Administration</div>
+            <NavLink to="/users" className={linkClass}>
+              <UserCog size={18} />
+              <span>Users</span>
+            </NavLink>
+          </div>
+        )}
       </nav>
     </aside>
   )
