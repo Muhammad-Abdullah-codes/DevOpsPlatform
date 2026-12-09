@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-12.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P12 (Helm). **Last completed:** T-12.1. **Next task:** T-12.2, `customer-management` via Helm.
-- **Tasks done:** 48 of 113. **Priorities done:** 8 of 17.
+- **Priority:** P12 (Helm). **Last completed:** T-12.2. **Next task:** T-12.3, `inventory-management` via Helm.
+- **Tasks done:** 49 of 113. **Priorities done:** 8 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-12.2 `customer-management` via Helm
+- Done: Removed P11 raw `customer-management` manifests and installed `customer-management` via `helm/application` in `alpha-staging` (using `customer-management:local` since GHCR publishing is blocked on P7/P10).
+- Files: `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `helm install customer-management ./helm/application -n alpha-staging ... --wait` -> `STATUS: deployed`; `kubectl get pods,services -n alpha-staging` -> `pod/customer-management-5b4f458c5-bcwcl 1/1 Running`, `service/customer-management ClusterIP 3000/TCP`.
+- Decisions/ADRs: none
+- Notes for next session: Start T-12.3 (install `inventory-management` via Helm in `beta-staging`).
 
 ### 2026-12-09: T-12.1 Chart `helm/application`
 - Done: Created reusable Helm chart `helm/application` (`Chart.yaml`, `values.yaml`, `templates/deployment.yaml`, `templates/service.yaml`, `templates/configmap.yaml`) rejecting `:latest` tags and configuring non-root securityContext, probes, resources, and optional secrets.

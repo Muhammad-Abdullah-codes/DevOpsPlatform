@@ -303,7 +303,7 @@ Completion: **applications deploy using the reusable chart.**
 - [x] **T-12.1** Chart `helm/application`.
   - Create `Chart.yaml` and `values.yaml`, plus `templates/deployment.yaml`, `templates/service.yaml` and `templates/configmap.yaml` (one `templates/` folder; ADR 0003).
   - **Done when:** `helm lint ./helm/application` passes, and `helm template` renders for both apps.
-- [ ] **T-12.2** `customer-management` via Helm.
+- [x] **T-12.2** `customer-management` via Helm.
   - Remove the P11 raw deployment, then run `helm install customer-management ./helm/application -n alpha-staging` with the app values (port 3000, SHA tag).
   - **Done when:** the pods are `Ready`, and `kubectl get pods,services -n alpha-staging` is shown.
 - [ ] **T-12.3** `inventory-management` via Helm.
