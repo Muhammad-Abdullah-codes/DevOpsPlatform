@@ -4,6 +4,7 @@ import helmet from 'helmet'
 import { errorHandler } from './middleware/errorHandler'
 import { notFoundHandler } from './middleware/notFoundHandler'
 import { apiRateLimiter } from './middleware/rateLimiter'
+import authRoutes from './routes/authRoutes'
 import healthRoutes from './routes/healthRoutes'
 
 const app = express()
@@ -16,6 +17,7 @@ app.use(express.json())
 app.use('/api', apiRateLimiter)
 
 app.use('/api/health', healthRoutes)
+app.use('/api/auth', authRoutes)
 
 app.use(notFoundHandler)
 app.use(errorHandler)

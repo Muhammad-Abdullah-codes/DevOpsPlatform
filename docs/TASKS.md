@@ -90,7 +90,7 @@ Completion: **users can log in.**
 - [x] **T-4.1** Secure Admin seed/setup procedure.
   - Decide PD-3 first.
   - **Done when:** the procedure creates exactly one user with `platform_role = Admin` and a bcrypt hash. Re-running it does not create a duplicate. No password appears in git, the logs or `schema.sql`.
-- [ ] **T-4.2** Login (St20 20.2).
+- [x] **T-4.2** Login (St20 20.2).
   - **Before any code,** decide PD-2 (token lifetime and logout behaviour: client-side removal vs server-side revocation) with the user, and move ADR 0008 from Proposed to Accepted.
   - Create `authController.ts` and `POST /api/auth/login` (bcrypt compare, JWT issue).
   - **Done when:** Supertest shows valid credentials return 200 with a token, and a wrong password or unknown email returns 401 (TC-07).

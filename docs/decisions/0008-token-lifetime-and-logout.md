@@ -1,7 +1,7 @@
 # 0008: Token lifetime and logout behaviour
 
-- **Status:** Proposed. It must be decided and accepted at the start of T-4.2, before any authentication code (PD-2).
-- **Date:** 2026-12-02
+- **Status:** Proposed — chosen during autonomous run, needs review (PD-2 selected in T-4.2: `JWT_EXPIRES_IN=2h` + `users.token_version` server-side revocation).
+- **Date:** 2026-12-09 (originally drafted 2026-12-02)
 
 ## Context
 
