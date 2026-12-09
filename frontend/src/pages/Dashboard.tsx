@@ -9,17 +9,44 @@ import {
 } from 'lucide-react'
 import api from '../services/api'
 
-const statWidgets = [
-  { label: 'Total Projects', value: 0, icon: FolderGit2 },
-  { label: 'Total Teams', value: 0, icon: Users },
-  { label: 'Active Deployments', value: 0, icon: Rocket },
-  { label: 'Failed Deployments', value: 0, icon: AlertTriangle },
-]
-
 type ApiStatus = 'checking' | 'running' | 'unavailable'
+
+interface DashboardSummary {
+  totalProjects: number
+  totalTeams: number
+  totalDevelopers: number
+  activeDeployments: number
+  failedDeployments: number
+  recentActivities: Array<{
+    id: number
+    projectName: string
+    teamName: string
+    status: string
+    createdAt: string
+  }>
+  deploymentStatus: Array<{
+    id: number
+    projectName: string
+    environment: string
+    status: string
+    syncStatus: string
+    deployedAt: string
+  }>
+}
+
+const emptySummary: DashboardSummary = {
+  totalProjects: 0,
+  totalTeams: 0,
+  totalDevelopers: 0,
+  activeDeployments: 0,
+  failedDeployments: 0,
+  recentActivities: [],
+  deploymentStatus: [],
+}
 
 export function Dashboard() {
   const [apiStatus, setApiStatus] = useState<ApiStatus>('checking')
+  const [summary, setSummary] = useState<DashboardSummary>(emptySummary)
 
   useEffect(() => {
     let active = true
@@ -33,6 +60,19 @@ export function Dashboard() {
         if (!active) return
         setApiStatus('unavailable')
       })
+
+    api
+      .get<{ status: string; data: DashboardSummary }>('/dashboard/summary')
+      .then((res) => {
+        if (!active) return
+        if (res.data?.data) {
+          setSummary(res.data.data)
+        }
+      })
+      .catch(() => {
+        // Keep default zeroes if summary cannot be loaded
+      })
+
     return () => {
       active = false
     }
@@ -44,6 +84,21 @@ export function Dashboard() {
       : apiStatus === 'checking'
         ? 'Checking API...'
         : 'API unavailable'
+
+  const statWidgets = [
+    { label: 'Total Projects', value: summary.totalProjects, icon: FolderGit2 },
+    { label: 'Total Teams', value: summary.totalTeams, icon: Users },
+    {
+      label: 'Active Deployments',
+      value: summary.activeDeployments,
+      icon: Rocket,
+    },
+    {
+      label: 'Failed Deployments',
+      value: summary.failedDeployments,
+      icon: AlertTriangle,
+    },
+  ]
 
   return (
     <div>
@@ -75,7 +130,17 @@ export function Dashboard() {
             <Activity size={18} />
             <h2>Recent Project Activities</h2>
           </div>
-          <p className="panel-empty">No recent project activities yet.</p>
+          {summary.recentActivities.length === 0 ? (
+            <p className="panel-empty">No recent project activities yet.</p>
+          ) : (
+            <ul>
+              {summary.recentActivities.map((a) => (
+                <li key={a.id}>
+                  <strong>{a.projectName}</strong> ({a.teamName}) — {a.status}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="panel-card">
@@ -83,7 +148,18 @@ export function Dashboard() {
             <CheckCircle2 size={18} />
             <h2>Deployment Status</h2>
           </div>
-          <p className="panel-empty">No deployments recorded yet.</p>
+          {summary.deploymentStatus.length === 0 ? (
+            <p className="panel-empty">No deployments recorded yet.</p>
+          ) : (
+            <ul>
+              {summary.deploymentStatus.map((d) => (
+                <li key={d.id}>
+                  <strong>{d.projectName}</strong> [{d.environment}] — {d.status} (
+                  {d.syncStatus})
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
     </div>

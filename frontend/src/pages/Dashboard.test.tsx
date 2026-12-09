@@ -17,10 +17,28 @@ afterEach(() => {
 })
 
 describe('Dashboard', () => {
-  it('renders all six dashboard widgets and shows API running when /health succeeds', async () => {
-    mockedGet.mockResolvedValueOnce({
-      data: { status: 'success', message: 'DevOps Platform API is running' },
-    })
+  it('renders all six dashboard widgets with live summary counts and API running', async () => {
+    mockedGet.mockImplementation(((url: string) => {
+      if (url === '/health') {
+        return Promise.resolve({
+          data: { status: 'success', message: 'DevOps Platform API is running' },
+        })
+      }
+      return Promise.resolve({
+        data: {
+          status: 'success',
+          data: {
+            totalProjects: 2,
+            totalTeams: 2,
+            totalDevelopers: 4,
+            activeDeployments: 1,
+            failedDeployments: 0,
+            recentActivities: [],
+            deploymentStatus: [],
+          },
+        },
+      })
+    }) as typeof api.get)
 
     render(<Dashboard />)
 
@@ -33,10 +51,11 @@ describe('Dashboard', () => {
 
     expect(await screen.findByText('API running')).toBeInTheDocument()
     expect(mockedGet).toHaveBeenCalledWith('/health')
+    expect(mockedGet).toHaveBeenCalledWith('/dashboard/summary')
   })
 
   it('shows API unavailable when /health fails', async () => {
-    mockedGet.mockRejectedValueOnce(new Error('Network error'))
+    mockedGet.mockRejectedValue(new Error('Network error'))
 
     render(<Dashboard />)
 

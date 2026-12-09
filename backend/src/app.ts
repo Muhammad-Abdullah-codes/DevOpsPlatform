@@ -6,6 +6,7 @@ import { notFoundHandler } from './middleware/notFoundHandler'
 import { apiRateLimiter } from './middleware/rateLimiter'
 import auditRoutes from './routes/auditRoutes'
 import authRoutes from './routes/authRoutes'
+import dashboardRoutes from './routes/dashboardRoutes'
 import healthRoutes from './routes/healthRoutes'
 import teamRoutes from './routes/teamRoutes'
 import userRoutes from './routes/userRoutes'
@@ -24,6 +25,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/audit-logs', auditRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/teams', teamRoutes)
+app.use('/api/dashboard', dashboardRoutes)
 
 app.use(notFoundHandler)
 app.use(errorHandler)
