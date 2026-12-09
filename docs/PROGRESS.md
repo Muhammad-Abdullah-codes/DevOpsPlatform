@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
@@ -44,8 +44,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P17 (Documentation; P3-P5, T-6.5, P7-P8, T-9.3 to T-17.2 blocked/skipped). **Last completed:** T-17.3. **Next task:** T-17.4, portal pages in `docs/`.
-- **Tasks done:** 18 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P17 (Documentation; P3-P5, T-6.5, P7-P8, T-9.3 to T-17.2 blocked/skipped). **Last completed:** T-17.4. **Next task:** T-17.5, `docs/onboarding.md`.
+- **Tasks done:** 19 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -60,6 +60,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-17.4 Portal pages in `docs/`
+- Done: Created all 11 MkDocs portal pages (`index.md`, `installation.md`, `developer-guide.md`, `project-creation.md`, `docker-guide.md`, `ci-cd-guide.md`, `kubernetes-guide.md`, `monitoring-guide.md`, `security-guide.md`, `troubleshooting.md`, `faq.md`) with Architecture pointing to `docs/ARCHITECTURE.md`.
+- Files: `docs/{index,installation,developer-guide,project-creation,docker-guide,ci-cd-guide,kubernetes-guide,monitoring-guide,security-guide,troubleshooting,faq}.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `.\docs-venv\Scripts\mkdocs.exe build` succeeded; `mkdocs serve` returned HTTP 200 for all 12 nav routes (`/`, `/installation/`, `/ARCHITECTURE/`, `/developer-guide/`, `/project-creation/`, `/docker-guide/`, `/ci-cd-guide/`, `/kubernetes-guide/`, `/security-guide/`, `/monitoring-guide/`, `/troubleshooting/`, `/faq/`).
+- Decisions/ADRs: none
+- Notes for next session: Start T-17.5 (`docs/onboarding.md`).
 
 ### 2026-12-09: T-17.3 MkDocs
 - Done: Created gitignored `docs-venv`, installed `mkdocs==1.6.1` and `mkdocs-material==9.8.2`, created root `mkdocs.yml` pointing to `docs/` with the Material theme, search plugin, and Step 24.4 navigation (keeping internal specs out of nav and pointing Architecture to `ARCHITECTURE.md`), and pinned versions in `docs/ARCHITECTURE.md` §2.

@@ -443,7 +443,7 @@ Completion: **the final evaluation is ready.**
 - [x] **T-17.3** MkDocs (St24 24.1, 24.4, 24.5).
   - Create `docs-venv` and install `mkdocs-material` (pinned). The root `mkdocs.yml` uses `docs/`, the Material theme and the Step 24.4 navigation. Internal specs and plans stay out of the nav unless chosen.
   - **Done when:** `mkdocs serve` serves http://127.0.0.1:8000 with search working.
-- [ ] **T-17.4** Portal pages (St24 24.3) in `docs/`.
+- [x] **T-17.4** Portal pages (St24 24.3) in `docs/`.
   - `index`, `installation`, `developer-guide`, `project-creation`, `docker-guide`, `ci-cd-guide`, `kubernetes-guide`, `monitoring-guide`, `security-guide`, `troubleshooting` and `faq`.
   - The Architecture nav entry points to the existing `ARCHITECTURE.md`. No separate `architecture.md`, because it would collide with `ARCHITECTURE.md` on Windows.
   - **Done when:** every nav entry renders.
