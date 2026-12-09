@@ -380,7 +380,7 @@ Completion: **metrics and logs are available.**
 - [ ] **T-15.4** Dashboards (St18 18.5).
   - Kubernetes Cluster, Application, Team Alpha, Team Beta and Platform, saved in `monitoring/grafana/`.
   - **Done when:** all five dashboards display live data.
-- [ ] **T-15.5** Alerts (St18 18.6).
+- [x] **T-15.5** Alerts (St18 18.6).
   - Application unavailable, high CPU, high memory, pod restarts, deployment failure and high error rate, in `monitoring/prometheus/`.
   - **Done when:** scaling an app to 0 fires "Application unavailable" in Alertmanager.
 - [ ] **T-15.6** Loki and Alloy (St19 19.1 to 19.3) in `monitoring` (PD-19).

@@ -1,0 +1,65 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: devops-platform-alerts
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: devops-platform
+spec:
+  groups:
+    - name: devops-platform.rules
+      interval: 15s
+      rules:
+        - alert: ApplicationUnavailable
+          expr: kube_deployment_status_replicas_available{namespace=~"alpha-.*|beta-.*"} == 0
+          for: 15s
+          labels:
+            severity: critical
+          annotations:
+            summary: "Application unavailable"
+            description: "Deployment {{ $labels.deployment }} in namespace {{ $labels.namespace }} has 0 available replicas."
+
+        - alert: HighCPUUsage
+          expr: sum(rate(container_cpu_usage_seconds_total{namespace=~"alpha-.*|beta-.*", container!=""}[5m])) by (namespace, pod) > 0.4
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU usage"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is using high CPU."
+
+        - alert: HighMemoryUsage
+          expr: sum(container_memory_working_set_bytes{namespace=~"alpha-.*|beta-.*", container!=""}) by (namespace, pod) / sum(kube_pod_container_resource_limits{namespace=~"alpha-.*|beta-.*", resource="memory"}) by (namespace, pod) > 0.85
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High memory usage"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} exceeds 85% of its memory limit."
+
+        - alert: PodRestarts
+          expr: increase(kube_pod_container_status_restarts_total{namespace=~"alpha-.*|beta-.*"}[15m]) > 3
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Frequent pod restarts"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} restarted more than 3 times in 15m."
+
+        - alert: DeploymentFailure
+          expr: kube_deployment_status_replicas_unavailable{namespace=~"alpha-.*|beta-.*"} > 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Deployment failure"
+            description: "Deployment {{ $labels.deployment }} in namespace {{ $labels.namespace }} has unavailable replicas."
+
+        - alert: HighErrorRate
+          expr: sum(rate(http_requests_total{namespace=~"alpha-.*|beta-.*", status=~"5.."}[5m])) by (namespace, service) / clamp_min(sum(rate(http_requests_total{namespace=~"alpha-.*|beta-.*"}[5m])) by (namespace, service), 1) > 0.05
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "High HTTP 5xx error rate"
+            description: "Service {{ $labels.service }} in namespace {{ $labels.namespace }} has >5% 5xx error rate."
