@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import {
   Activity,
   AlertTriangle,
@@ -6,6 +7,7 @@ import {
   Rocket,
   Users,
 } from 'lucide-react'
+import api from '../services/api'
 
 const statWidgets = [
   { label: 'Total Projects', value: 0, icon: FolderGit2 },
@@ -14,12 +16,45 @@ const statWidgets = [
   { label: 'Failed Deployments', value: 0, icon: AlertTriangle },
 ]
 
+type ApiStatus = 'checking' | 'running' | 'unavailable'
+
 export function Dashboard() {
+  const [apiStatus, setApiStatus] = useState<ApiStatus>('checking')
+
+  useEffect(() => {
+    let active = true
+    api
+      .get<{ status: string; message?: string }>('/health')
+      .then((res) => {
+        if (!active) return
+        setApiStatus(res.data?.status === 'success' ? 'running' : 'unavailable')
+      })
+      .catch(() => {
+        if (!active) return
+        setApiStatus('unavailable')
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const statusText =
+    apiStatus === 'running'
+      ? 'API running'
+      : apiStatus === 'checking'
+        ? 'Checking API...'
+        : 'API unavailable'
+
   return (
     <div>
-      <div className="page-header">
-        <h1>Dashboard</h1>
-        <p>Overview of teams, projects, and deployments.</p>
+      <div className="page-header page-header-row">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Overview of teams, projects, and deployments.</p>
+        </div>
+        <span className={`api-status-badge api-status-${apiStatus}`}>
+          {statusText}
+        </span>
       </div>
 
       <section className="dashboard-stats" aria-label="Platform statistics">

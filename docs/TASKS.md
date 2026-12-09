@@ -59,7 +59,7 @@ Completion: **the APIs work.**
 - [x] **T-2.4** 404 handler, error handler and rate limiting.
   - Use the JSON error format from API.md §2, and apply `express-rate-limit` to `/api`.
   - **Done when:** Supertest shows that an unknown route returns a 404 JSON error and that a thrown error returns a 500 JSON error without a stack trace.
-- [ ] **T-2.5** Connect the frontend to the backend (Ph3 3.6 Testing).
+- [x] **T-2.5** Connect the frontend to the backend (Ph3 3.6 Testing).
   - The dashboard shows the API status from `/api/health`.
   - **Done when:** with both servers running, the portal at :5173 shows "API running" and there are no CORS errors in the browser console.
 
