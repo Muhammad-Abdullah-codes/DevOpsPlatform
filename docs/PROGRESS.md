@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2
 - **Tasks skipped:** none yet
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
@@ -19,8 +19,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P2 (Node.js backend). **Last completed:** T-2.1. **Next task:** T-2.2, backend structure.
-- **Tasks done:** 7 of 113. **Priorities done:** 1 of 17.
+- **Priority:** P2 (Node.js backend). **Last completed:** T-2.2. **Next task:** T-2.3, Express server with the health endpoint.
+- **Tasks done:** 8 of 113. **Priorities done:** 1 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -35,6 +35,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-2.2 Backend structure
+- Done: Created `backend/src/{config,controllers,middleware,models,routes,services,utils}`, `src/app.ts`, and `src/server.ts`, and set `rootDir: "src"` in `backend/tsconfig.json`.
+- Files: `backend/src/app.ts`, `backend/src/server.ts`, `backend/tsconfig.json`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `Get-ChildItem backend\src` matches ARCHITECTURE §4; `cd backend; npx tsc --noEmit; npm run build` -> exited 0.
+- Decisions/ADRs: none
+- Notes for next session: Start T-2.3 (Express server with `/api/health`).
 
 ### 2026-12-09: T-2.1 Initialise the backend
 - Done: Removed `backend/.gitkeep`, ran `npm init -y`, installed all guide + ADR 0002 packages and `@types/*` with exact versions, added `tsconfig.json`, `vitest.config.mts`, and `dev`/`build`/`start`/`test` scripts, and pinned versions in `docs/ARCHITECTURE.md` §2.

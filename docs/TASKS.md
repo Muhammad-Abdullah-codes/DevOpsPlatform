@@ -49,7 +49,7 @@ Completion: **the APIs work.**
   - Install the guide's packages, plus `vitest` and `supertest` and the TypeScript `@types/*` packages they need. **List these in the plan for approval.**
   - Add `tsconfig.json` and the `dev`, `build` and `test` scripts. Pin the versions (PD-1).
   - **Done when:** `npx tsc --noEmit` passes and `npm test` runs (0 tests is OK).
-- [ ] **T-2.2** Backend structure (Ph4 4.2).
+- [x] **T-2.2** Backend structure (Ph4 4.2).
   - Create `src/config`, `controllers`, `middleware`, `models`, `routes`, `services` and `utils`, plus `src/app.ts` and `src/server.ts` (CONVENTIONS §2).
   - **Done when:** the tree matches ARCHITECTURE §4 and it compiles.
 - [ ] **T-2.3** Express server with the health endpoint (Ph4 4.3).
