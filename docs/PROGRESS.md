@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -37,8 +37,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P3 (PostgreSQL). **Last completed:** T-3.1. **Next task:** T-3.2, finalise the data model design.
-- **Tasks done:** 21 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P3 (PostgreSQL). **Last completed:** T-3.2. **Next task:** T-3.3, write `database/schema.sql`.
+- **Tasks done:** 22 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -53,6 +53,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-3.2 Finalise the data model design
+- Done: Finalised exact PostgreSQL column types, `CHECK` and `UNIQUE` constraints, foreign keys, indexes (including partial unique index on active `project_jobs`), `users.token_version`, and the `BEFORE UPDATE OR DELETE` immutability trigger for `audit_logs` in `docs/DATA_MODEL.md` (pre-approved by user).
+- Files: `docs/DATA_MODEL.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: Reviewed all 11 tables and ER diagram against `docs/DATA_MODEL.md` §1–§7 and ADR 0003/0007/0008/0009.
+- Decisions/ADRs: Trigger-based immutability chosen for `audit_logs` in `docs/DATA_MODEL.md` §5.
+- Notes for next session: Start T-3.3 (`database/schema.sql` + PD-16 ADR).
 
 ### 2026-12-09: T-3.1 PostgreSQL in Docker Compose
 - Done: Created root `docker-compose.yml` (`postgres:16.8-alpine`, port `5432`, named volume `postgres_data`, healthcheck) and gitignored root `.env` from `.env.example` with placeholder credentials; pinned image version in `docs/ARCHITECTURE.md` §2.

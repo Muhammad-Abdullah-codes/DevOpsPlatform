@@ -6,7 +6,7 @@ Source: guide Steps 2.2, 4.4, 4.5, 14.2, 16.5, the approved additions `project_j
 - It runs in Docker Compose on port 5432 with a named volume (ADR 0002).
 - The schema lives in `database/schema.sql` (guide Step 4.5).
 
-> **Status:** the tables, their purposes, their relationships, the role model, the job state machine and the append-only rules are agreed. Exact column types, check constraints and index definitions are finalised and approved in **T-3.2**. The column lists below are the required content for that task.
+> **Status:** Finalised in T-3.2 (approved as written by the user). All 11 tables, exact PostgreSQL types, check/unique constraints, indexes, and the `audit_logs` append-only trigger are specified below and implemented in `database/schema.sql` (T-3.3).
 
 ## 1. Tables (11)
 
@@ -85,15 +85,20 @@ erDiagram
 
 The ER diagram shows only key attributes. The full column lists are in §4.
 
-## 4. Columns (required content; final types in T-3.2)
+## 4. Columns and exact PostgreSQL types (finalised in T-3.2)
+
+Common conventions across all tables:
+- Primary keys: `id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY`
+- Timestamps: `created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`, `updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()` (except `audit_logs`, which has `created_at` only).
+- `updated_at` is maintained by a `BEFORE UPDATE` trigger `set_updated_at()` on every mutable table.
 
 ### 4.1 Role model (ADR 0007)
 
-| Table | Columns | Constraints and notes |
+| Table | Columns and exact types | Constraints and indexes |
 | --- | --- | --- |
-| `users` | `id`, `name`, `email`, `password_hash`, `platform_role`, `is_active`, `token_version`*, `created_at`, `updated_at` | `email` unique. `platform_role` is `Admin` or `User`. Only an Admin can change it. Store the bcrypt hash only. *`token_version` exists only if PD-2 chooses server-side revocation by token version. |
-| `teams` | `id`, `name`, `description`, `created_at`, `updated_at` | `name` unique (`Alpha Development Team`, `Beta Development Team`). |
-| `team_members` | `id`, `team_id` -> teams, `user_id` -> users, `membership_role`, `created_at`, `updated_at` | Unique (`team_id`, `user_id`). `membership_role` is `Team Lead` or `Developer`. A user may belong to several teams with a different role in each. |
+| `users` | `id BIGINT PK`, `name TEXT NOT NULL`, `email TEXT NOT NULL`, `password_hash TEXT NOT NULL`, `platform_role TEXT NOT NULL`, `is_active BOOLEAN NOT NULL DEFAULT TRUE`, `token_version INTEGER NOT NULL DEFAULT 1`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (email)`. `CHECK (platform_role IN ('Admin', 'User'))`. `CHECK (token_version >= 1)`. `token_version` supports server-side revocation on logout (ADR 0008, PD-2). |
+| `teams` | `id BIGINT PK`, `name TEXT NOT NULL`, `description TEXT NOT NULL DEFAULT ''`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (name)` (`Alpha Development Team`, `Beta Development Team`). |
+| `team_members` | `id BIGINT PK`, `team_id BIGINT NOT NULL REFERENCES teams(id) ON DELETE CASCADE`, `user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE`, `membership_role TEXT NOT NULL`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (team_id, user_id)`. `CHECK (membership_role IN ('Team Lead', 'Developer'))`. Indexes: `idx_team_members_team_id`, `idx_team_members_user_id`. |
 
 **Permissions:**
 - An Admin's permissions are global and come from `users.platform_role`.
@@ -101,57 +106,58 @@ The ER diagram shows only key attributes. The full column lists are in §4.
 
 ### 4.2 Catalogue and projects
 
-| Table | Columns | Constraints and notes |
+| Table | Columns and exact types | Constraints and indexes |
 | --- | --- | --- |
-| `templates` | `id`, `key`, `name`, `description`, `language`, `created_at`, `updated_at` | `key` unique: `node-template`, `python-template`. Seeded in T-3.5. |
-| `environments` | `id`, `name`, `created_at`, `updated_at` | `name` unique: `staging`, `production`. Seeded in T-3.5. |
-| `projects` | `id`, `name`, `description`, `team_id` -> teams, `template_id` -> templates, `created_by` -> users, `created_at`, `updated_at` | `name` unique. It is also the GitHub repo, image, Helm release and Deployment name (`customer-management`, `inventory-management`). A row is inserted **only when its job reaches `Completed`** (§6). |
-| `repositories` | `id`, `project_id` -> projects, `name`, `url`, `default_branch`, `visibility`, `created_at`, `updated_at` | `project_id` unique (one repo per project). Inserted in the same transaction as the project. |
+| `templates` | `id BIGINT PK`, `key TEXT NOT NULL`, `name TEXT NOT NULL`, `description TEXT NOT NULL DEFAULT ''`, `language TEXT NOT NULL`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (key)`: `node-template`, `python-template`. Seeded in T-3.5. |
+| `environments` | `id BIGINT PK`, `name TEXT NOT NULL`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (name)`: `staging`, `production`. Seeded in T-3.5. |
+| `projects` | `id BIGINT PK`, `name TEXT NOT NULL`, `description TEXT NOT NULL DEFAULT ''`, `team_id BIGINT NOT NULL REFERENCES teams(id)`, `template_id BIGINT NOT NULL REFERENCES templates(id)`, `created_by BIGINT NOT NULL REFERENCES users(id)`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (name)`. Indexes: `idx_projects_team_id`, `idx_projects_template_id`, `idx_projects_created_by`. Inserted **only when its job reaches `Completed`** (§6). |
+| `repositories` | `id BIGINT PK`, `project_id BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE`, `name TEXT NOT NULL`, `url TEXT NOT NULL`, `default_branch TEXT NOT NULL DEFAULT 'main'`, `visibility TEXT NOT NULL`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (project_id)`. `CHECK (visibility IN ('private', 'public', 'internal'))`. Inserted in the same transaction as the project. |
 
 ### 4.3 `project_jobs` (preserves the full request)
 
-| Column | Notes |
-| --- | --- |
-| `id` | Primary key. Returned to the client as `jobId`. |
-| `requested_name` | Requested project and repository name, validated before the job is created. |
-| `description` | Requested description. |
-| `team_id` -> teams | Team the project is requested for. |
-| `template_id` -> templates | Selected template. |
-| `requested_environment_id` -> environments | Requested target environment. |
-| `repository_visibility` | Requested GitHub visibility. Allowed values are decided with PD-5 in T-7.1. |
-| `requested_by` -> users | Requesting user. |
-| `status` | `Pending`, `Generating`, `Creating repository`, `Pushing files`, `Completed` or `Failed` (Step 14.2). |
-| `failed_step` | The status the job was in when it failed. Null unless `Failed`. |
-| `error_message` | A sanitised, human-readable error (no tokens, keys or stack traces). Null unless `Failed`. |
-| `repository_url` | Set as soon as the GitHub repo exists, so that an orphaned repo from a failed job can be found. |
-| `project_id` -> projects | **Nullable.** Set only when the job completes and the `projects` row exists. |
-| `started_at`, `finished_at` | When processing started and when the job reached `Completed` or `Failed`. |
-| `created_at`, `updated_at` | Standard timestamps. |
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | `BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY` | Returned to the client as `jobId`. |
+| `requested_name` | `TEXT NOT NULL` | Requested project and repository name, validated before the job is created. |
+| `description` | `TEXT NOT NULL DEFAULT ''` | Requested description. |
+| `team_id` | `BIGINT NOT NULL REFERENCES teams(id)` | Team the project is requested for. |
+| `template_id` | `BIGINT NOT NULL REFERENCES templates(id)` | Selected template. |
+| `requested_environment_id` | `BIGINT NOT NULL REFERENCES environments(id)` | Requested target environment. |
+| `repository_visibility` | `TEXT NOT NULL CHECK (repository_visibility IN ('private', 'public', 'internal'))` | Requested GitHub visibility. |
+| `requested_by` | `BIGINT NOT NULL REFERENCES users(id)` | Requesting user. |
+| `status` | `TEXT NOT NULL CHECK (status IN ('Pending', 'Generating', 'Creating repository', 'Pushing files', 'Completed', 'Failed'))` | Forward-only state machine (Step 14.2). |
+| `failed_step` | `TEXT` | The status the job was in when it failed. Null unless `Failed`. |
+| `error_message` | `TEXT` | Sanitised, human-readable error (no tokens, keys or stack traces). Null unless `Failed`. |
+| `repository_url` | `TEXT` | Set as soon as the GitHub repo exists, so that an orphaned repo from a failed job can be found. |
+| `project_id` | `BIGINT REFERENCES projects(id)` | **Nullable.** Set only when the job completes and the `projects` row exists. |
+| `started_at`, `finished_at` | `TIMESTAMPTZ` | When processing started and when the job reached `Completed` or `Failed`. |
+| `created_at`, `updated_at` | `TIMESTAMPTZ NOT NULL DEFAULT NOW()` | Standard timestamps. |
 
-Indexes go on `status`, `team_id` and `requested_by`. A partial unique index on `requested_name` covers active jobs (status not `Completed` and not `Failed`), so two concurrent requests cannot claim the same name.
+Indexes: `idx_project_jobs_status`, `idx_project_jobs_team_id`, `idx_project_jobs_requested_by`, and partial unique index `idx_project_jobs_active_requested_name` on `(requested_name) WHERE status NOT IN ('Completed', 'Failed')`.
 
 ### 4.4 Deployments and security scans
 
-| Table | Columns | Constraints and notes |
+| Table | Columns and exact types | Constraints and indexes |
 | --- | --- | --- |
-| `deployments` | `id`, `project_id` -> projects, `environment_id` -> environments, `image_tag` (commit SHA), `namespace`, `status`, `sync_status`, `deployed_at`, `created_at`, `updated_at` | `image_tag` is a commit SHA, never `latest`. Index on (`project_id`, `environment_id`, `deployed_at`). Fields come from Step 17.5. |
-| `security_scans` | See §7. | |
+| `deployments` | `id BIGINT PK`, `project_id BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE`, `environment_id BIGINT NOT NULL REFERENCES environments(id)`, `image_tag TEXT NOT NULL`, `namespace TEXT NOT NULL`, `status TEXT NOT NULL`, `sync_status TEXT NOT NULL`, `deployed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `CHECK (image_tag <> 'latest' AND length(trim(image_tag)) > 0)`. Index: `idx_deployments_project_env_time (project_id, environment_id, deployed_at DESC)`. |
+| `security_scans` | `id BIGINT PK`, `project_id BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE`, `commit_sha TEXT NOT NULL`, `image_ref TEXT NOT NULL`, `image_digest TEXT`, `scanned_at TIMESTAMPTZ NOT NULL`, `scanner_version TEXT NOT NULL`, `scan_status TEXT NOT NULL`, `critical_count INTEGER NOT NULL DEFAULT 0`, `high_count INTEGER NOT NULL DEFAULT 0`, `medium_count INTEGER NOT NULL DEFAULT 0`, `low_count INTEGER NOT NULL DEFAULT 0`, `unknown_count INTEGER NOT NULL DEFAULT 0`, `policy_result TEXT NOT NULL`, `workflow_run_url TEXT NOT NULL`, `report_ref TEXT NOT NULL`, `created_at TIMESTAMPTZ NOT NULL`, `updated_at TIMESTAMPTZ NOT NULL` | `UNIQUE (project_id, commit_sha, scanned_at)`. `CHECK (scan_status IN ('completed', 'error'))`. `CHECK (policy_result IN ('passed', 'blocked'))`. `CHECK` all counts `>= 0`. Index: `idx_security_scans_project_scanned_at (project_id, scanned_at DESC)`. |
 
 ## 5. `audit_logs` (append-only)
 
-| Column | Notes |
-| --- | --- |
-| `id` | Primary key. |
-| `user_id` -> users | Nullable, for failed logins with an unknown email. |
-| `action` | E.g. `login`, `login_failed`, `logout`, `user_created`, `member_added`, `project_requested`. |
-| `entity_type`, `entity_id` | The affected resource. |
-| `details` | Small structured context, size-limited. Never passwords, tokens or keys. |
-| `created_at` | The only timestamp. There is **no** `updated_at`. |
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | `BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY` | Primary key. |
+| `user_id` | `BIGINT REFERENCES users(id)` | Nullable, for failed logins with an unknown email. |
+| `action` | `TEXT NOT NULL` | E.g. `login`, `login_failed`, `logout`, `user_created`, `member_added`, `project_requested`. |
+| `entity_type` | `TEXT` | The affected resource type. |
+| `entity_id` | `TEXT` | The affected resource identifier. |
+| `details` | `JSONB NOT NULL DEFAULT '{}'::jsonb` | Small structured context (`CHECK (pg_column_size(details) <= 8192)`). Never passwords, tokens or keys. |
+| `created_at` | `TIMESTAMPTZ NOT NULL DEFAULT NOW()` | The only timestamp. There is **no** `updated_at`. |
 
 Existing audit events **cannot be modified or deleted**:
 - The application only ever `INSERT`s into `audit_logs`, and no API endpoint updates or deletes them.
-- T-3.2 chooses the database-level protection (e.g. a trigger that rejects `UPDATE` and `DELETE`, or revoking those privileges from the application's database role).
-- Index on (`user_id`, `created_at`).
+- **Database-level protection (T-3.2):** a `BEFORE UPDATE OR DELETE` trigger (`trg_audit_logs_immutable` calling `prevent_audit_log_mutation()`) raises an exception on any `UPDATE` or `DELETE` against `audit_logs`.
+- Index: `idx_audit_logs_user_created_at (user_id, created_at DESC)` and `idx_audit_logs_created_at (created_at DESC)`.
 
 ## 6. Project creation job: state machine and failure handling
 

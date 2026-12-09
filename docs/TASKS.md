@@ -70,7 +70,7 @@ Completion: **data is saved and retrieved.**
 - [x] **T-3.1** PostgreSQL in Docker Compose (ADR 0002).
   - Create a root `docker-compose.yml` with a `postgres` service on 5432 and a named volume. Credentials come from the root `.env`, and the database is `devops_platform`. Pin the image version (PD-1).
   - **Done when:** `docker compose up -d` shows the service healthy in `docker compose ps`, and a test row survives `docker compose down` followed by `docker compose up -d` (without `-v`).
-- [ ] **T-3.2** Finalise the data model design (St2 2.2, Ph4 4.5).
+- [x] **T-3.2** Finalise the data model design (St2 2.2, Ph4 4.5).
   - Define the columns, types, primary and foreign keys, unique and check constraints, timestamps and indexes for all 11 tables in DATA_MODEL.md. Include the ER diagram.
   - **Done when:** the user approves the updated DATA_MODEL.md.
 - [ ] **T-3.3** Write `database/schema.sql` (Ph4 4.5).
