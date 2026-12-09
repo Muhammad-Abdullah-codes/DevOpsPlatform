@@ -306,7 +306,7 @@ Completion: **applications deploy using the reusable chart.**
 - [x] **T-12.2** `customer-management` via Helm.
   - Remove the P11 raw deployment, then run `helm install customer-management ./helm/application -n alpha-staging` with the app values (port 3000, SHA tag).
   - **Done when:** the pods are `Ready`, and `kubectl get pods,services -n alpha-staging` is shown.
-- [ ] **T-12.3** `inventory-management` via Helm.
+- [x] **T-12.3** `inventory-management` via Helm.
   - The same in `beta-staging` (port 8001).
   - **Done when:** the pods are `Ready`.
 
