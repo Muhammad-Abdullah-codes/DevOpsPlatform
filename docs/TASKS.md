@@ -228,7 +228,7 @@ Completion: **both applications run in containers.**
 - [x] **T-8.2** Python Dockerfile and `.dockerignore` (Ph6 6.2, 6.3).
   - Port 8001.
   - **Done when:** `docker build -t inventory-management:local ./templates/python-template` succeeds, `docker run -d -p 8001:8001 --name inventory-management inventory-management:local` serves http://localhost:8001/health, and the process is not root.
-- [ ] **T-8.3** Container health.
+- [x] **T-8.3** Container health.
   - **Done when:** `docker ps` shows both containers as `healthy`. Then stop and remove the test containers.
 
 ## P9: GitHub Actions (CI)
