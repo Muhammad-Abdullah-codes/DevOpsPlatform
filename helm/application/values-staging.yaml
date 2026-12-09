@@ -1,0 +1,13 @@
+replicaCount: 1
+environment: staging
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+config:
+  APP_ENV: staging

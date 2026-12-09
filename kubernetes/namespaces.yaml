@@ -20,3 +20,19 @@ metadata:
   labels:
     team: beta
     environment: staging
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: alpha-production
+  labels:
+    team: alpha
+    environment: production
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: beta-production
+  labels:
+    team: beta
+    environment: production

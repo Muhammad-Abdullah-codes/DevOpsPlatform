@@ -1,0 +1,13 @@
+replicaCount: 2
+environment: production
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+config:
+  APP_ENV: production

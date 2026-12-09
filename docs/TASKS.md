@@ -401,7 +401,7 @@ Completion: **teams are isolated, and staging and production work.**
 - [ ] **T-16.2** Kubernetes RBAC (St20 20.4).
   - ServiceAccounts, Roles and RoleBindings per team namespace in `kubernetes/`. No cluster-admin.
   - **Done when:** `kubectl auth can-i` shows the Alpha identity allowed in `alpha-*` and denied in `beta-*`, and the same in reverse for Beta.
-- [ ] **T-16.3** Production namespaces and values (St21 21.1, 21.2).
+- [x] **T-16.3** Production namespaces and values (St21 21.1, 21.2).
   - Create `alpha-production` and `beta-production`, plus `values-staging.yaml` and `values-production.yaml`.
   - **Done when:** the namespaces exist, and `helm template` renders with each values file.
 - [ ] **T-16.4** Production Argo CD apps (St21 21.3).
