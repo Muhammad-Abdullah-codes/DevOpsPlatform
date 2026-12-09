@@ -79,7 +79,7 @@ Completion: **data is saved and retrieved.**
 - [x] **T-3.4** Database connection (Ph4 4.4).
   - Create `src/config/database.ts` with a `pg` Pool built from `DATABASE_URL`. `/api/health` reports the database status.
   - **Done when:** health shows the database connected. After `docker compose stop postgres`, health reports a connection failure without crashing (TC-12 rehearsal).
-- [ ] **T-3.5** Seed the reference data.
+- [x] **T-3.5** Seed the reference data.
   - Seed `templates` (`node-template`, `python-template`) and `environments` (`staging`, `production`).
   - **Done when:** an integration test inserts and reads back a row, and `SELECT` returns the seeded rows.
 

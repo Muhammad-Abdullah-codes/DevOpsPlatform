@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -39,8 +39,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P3 (PostgreSQL). **Last completed:** T-3.4. **Next task:** T-3.5, seed the reference data.
-- **Tasks done:** 24 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P4 (Authentication). **Last completed:** T-3.5 (P3 complete). **Next task:** T-4.1, secure Admin seed/setup procedure.
+- **Tasks done:** 25 of 113. **Priorities done:** 3 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -55,6 +55,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-3.5 Seed the reference data
+- Done: Created idempotent `database/seed.sql` seeding `templates` (`node-template`, `python-template`) and `environments` (`staging`, `production`), applied it to `devops_platform`, and added PostgreSQL integration tests in `backend/src/config/database.test.ts` (including `audit_logs` immutability trigger verification). P3 complete.
+- Files: `database/seed.sql`, `backend/src/config/database.test.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `psql` `SELECT` returned 2 templates and 2 environments; `cd backend; npx tsc --noEmit; npm test` -> 4 test files / 13 tests passed.
+- Decisions/ADRs: none
+- Notes for next session: Start P4 with T-4.1 (secure Admin seed/setup procedure + PD-3 ADR).
 
 ### 2026-12-09: T-3.4 Database connection
 - Done: Created `backend/src/config/database.ts` (`pg` Pool built from `DATABASE_URL`, idle error handler, `checkDatabaseHealth()`), updated `GET /api/health` to report database status (`200` connected / `503` disconnected), and updated Supertest tests.
