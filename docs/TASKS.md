@@ -52,7 +52,7 @@ Completion: **the APIs work.**
 - [x] **T-2.2** Backend structure (Ph4 4.2).
   - Create `src/config`, `controllers`, `middleware`, `models`, `routes`, `services` and `utils`, plus `src/app.ts` and `src/server.ts` (CONVENTIONS §2).
   - **Done when:** the tree matches ARCHITECTURE §4 and it compiles.
-- [ ] **T-2.3** Express server with the health endpoint (Ph4 4.3).
+- [x] **T-2.3** Express server with the health endpoint (Ph4 4.3).
   - Set up `helmet`, `cors({ origin: FRONTEND_URL })`, JSON parsing and `GET /api/health` on port 5000.
   - Create `backend/.env` from `.env.example` (the user does this; Claude cannot read it).
   - **Done when:** `npm run dev` logs "Backend running on port 5000", `Invoke-RestMethod http://localhost:5000/api/health` returns `status: success`, and a Supertest test passes.

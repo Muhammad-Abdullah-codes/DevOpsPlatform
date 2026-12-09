@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3
 - **Tasks skipped:** none yet
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
@@ -11,6 +11,7 @@
   - T-1.2 (PD-1): Pinned frontend versions (`react` 19.3.1, `vite` 8.4.2, `typescript` 7.0.2, `react-router-dom` 7.18.7, `axios` 1.22.0, `lucide-react` 1.89.0) in `frontend/package.json` and `docs/ARCHITECTURE.md` §2.
   - T-1.3 (PD-1): Pinned frontend test tools (`vitest` 5.1.2, `@testing-library/react` 16.3.3, `@testing-library/jest-dom` 8.0.0, `jsdom` 31.0.1).
   - T-2.1 (PD-1): Pinned backend dependencies (Express 5.3.0, TypeScript 7.0.2, pg 8.23.1, bcrypt 6.0.0, jsonwebtoken 9.0.3, zod 4.6.7, helmet 9.0.0, express-rate-limit 8.7.5, cors 2.8.6, dotenv 18.0.10, axios 1.22.0, simple-git 4.3.0, vitest 5.1.2, supertest 7.3.2, tsx 4.23.15, nodemon 3.1.14) and `@types/*` packages.
+  - T-2.3: Created `backend/.env` from `.env.example` with placeholder values (`change-me`); replace placeholders before using PostgreSQL/auth/GitHub App. Verified gitignored.
 - **Versions installed:**
   - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`
   - Frontend: React `19.3.1`, Vite `8.4.2`, TypeScript `7.0.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0`, Vitest `5.1.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`
@@ -19,8 +20,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P2 (Node.js backend). **Last completed:** T-2.2. **Next task:** T-2.3, Express server with the health endpoint.
-- **Tasks done:** 8 of 113. **Priorities done:** 1 of 17.
+- **Priority:** P2 (Node.js backend). **Last completed:** T-2.3. **Next task:** T-2.4, 404 handler, error handler and rate limiting.
+- **Tasks done:** 9 of 113. **Priorities done:** 1 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -35,6 +36,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-2.3 Express server with the health endpoint
+- Done: Configured `helmet`, `cors({ origin: FRONTEND_URL })`, `express.json()`, and `GET /api/health`; added Supertest test `src/routes/health.test.ts`; created gitignored `backend/.env` from `.env.example` with placeholder values.
+- Files: `backend/src/app.ts`, `backend/src/routes/healthRoutes.ts`, `backend/src/routes/health.test.ts`, `docs/TASKS.md`, `docs/PROGRESS.md` (plus gitignored `backend/.env`)
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 1 passed; `npm run dev` logged `Backend running on port 5000`; `Invoke-RestMethod http://localhost:5000/api/health` -> `{"status":"success","message":"DevOps Platform API is running"}`.
+- Decisions/ADRs: none
+- Notes for next session: Start T-2.4 (404 handler, error handler, and rate limiting).
 
 ### 2026-12-09: T-2.2 Backend structure
 - Done: Created `backend/src/{config,controllers,middleware,models,routes,services,utils}`, `src/app.ts`, and `src/server.ts`, and set `rootDir: "src"` in `backend/tsconfig.json`.
