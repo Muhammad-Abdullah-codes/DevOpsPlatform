@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
@@ -21,9 +21,14 @@
   - T-15.1 to T-15.8 (skipped: depends on P11 kind cluster and `helm`)
   - T-16.1 to T-16.11 (skipped: depends on P3-P5, P11-P15)
   - T-17.1, T-17.2 (skipped: depends on P3, P8-P13, P15-P16)
+  - T-17.6 (blocked: PD-13 publishing target, e.g. GitHub Pages / git push)
+  - T-17.7 (blocked: USER — record onboarding demonstration)
+  - T-17.8 (blocked: requires user review and approval of design diagrams)
+  - T-17.9 to T-17.14 (blocked/skipped: depend on P11-P16, USER EKS approvals, and final recordings)
 - **Blockers:**
-  - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
+  - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before resuming at T-3.1 (PostgreSQL in Docker Compose), P8 (Docker), and P11 (kind).
   - **Missing local CLI tools:** `kind`, `helm`, `trivy`, `terraform`, and `aws` are not installed on PATH. Action needed: install them when ready for P10 (Trivy), P11-P12 (kind, Helm), and P14 (Terraform, AWS CLI).
+  - **USER / external account tasks:** T-7.1 (GitHub App), T-10.4 (protect `main`), T-13.1 (`devops-deployments` repo), T-14.1/T-14.8/T-14.10 (AWS account + Terraform apply/destroy approvals), T-16.5 (GitHub `production` Environment), T-17.7/T-17.10/T-17.12/T-17.13 (recordings and final EKS demo).
 - **Needs review:**
   - T-1.1: `node`, `npm`, `git`, `docker`, and `docker compose` all printed versions, meeting the "Done when" line, but Docker Desktop daemon itself is not running (recorded in Blockers above).
   - T-1.2 (PD-1): Pinned frontend versions (`react` 19.3.1, `vite` 8.4.2, `typescript` 7.0.2, `react-router-dom` 7.18.7, `axios` 1.22.0, `lucide-react` 1.89.0) in `frontend/package.json` and `docs/ARCHITECTURE.md` §2.
@@ -44,8 +49,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P17 (Documentation; P3-P5, T-6.5, P7-P8, T-9.3 to T-17.2 blocked/skipped). **Last completed:** T-17.4. **Next task:** T-17.5, `docs/onboarding.md`.
-- **Tasks done:** 19 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P3 (next unblocked priority once Docker Desktop is started). **Last completed:** T-17.5 (all unblocked autonomous tasks done). **Next task:** T-3.1, PostgreSQL in Docker Compose (after starting Docker Desktop).
+- **Tasks done:** 20 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -60,6 +65,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-17.5 `docs/onboarding.md`
+- Done: Created `docs/onboarding.md` covering all 13 onboarding topics from guide Step 25.1. No more unblocked tasks remain in this autonomous run.
+- Files: `docs/onboarding.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `.\docs-venv\Scripts\mkdocs.exe build` succeeded with 0 nav warnings; `mkdocs serve` returned HTTP 200 on `/onboarding/` (29,940 bytes).
+- Decisions/ADRs: none
+- Notes for next session: Start Docker Desktop and resume at T-3.1 (PostgreSQL in Docker Compose), then review proposed ADRs 0010 and 0011 and `backend/.env` placeholders.
 
 ### 2026-12-09: T-17.4 Portal pages in `docs/`
 - Done: Created all 11 MkDocs portal pages (`index.md`, `installation.md`, `developer-guide.md`, `project-creation.md`, `docker-guide.md`, `ci-cd-guide.md`, `kubernetes-guide.md`, `monitoring-guide.md`, `security-guide.md`, `troubleshooting.md`, `faq.md`) with Architecture pointing to `docs/ARCHITECTURE.md`.

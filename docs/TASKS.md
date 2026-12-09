@@ -447,7 +447,7 @@ Completion: **the final evaluation is ready.**
   - `index`, `installation`, `developer-guide`, `project-creation`, `docker-guide`, `ci-cd-guide`, `kubernetes-guide`, `monitoring-guide`, `security-guide`, `troubleshooting` and `faq`.
   - The Architecture nav entry points to the existing `ARCHITECTURE.md`. No separate `architecture.md`, because it would collide with `ARCHITECTURE.md` on Windows.
   - **Done when:** every nav entry renders.
-- [ ] **T-17.5** `docs/onboarding.md` (St25 25.1).
+- [x] **T-17.5** `docs/onboarding.md` (St25 25.1).
   - **Done when:** it covers all 13 onboarding topics.
 - [ ] **T-17.6** Publish the docs (St24 24.6). Decide PD-13.
   - `Documentation.tsx` links to the published docs.
