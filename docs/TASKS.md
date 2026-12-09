@@ -119,7 +119,7 @@ Completion: **users can log in.**
 Guide: St22 22.1, 22.2, 22.5, St20 20.3. Requirements: FR-2, FR-13, FR-14, FR-15, FR-22.
 Completion: **teams and members work.**
 
-- [ ] **T-5.1** Users API (`platformRole` is `Admin` or `User`).
+- [x] **T-5.1** Users API (`platformRole` is `Admin` or `User`).
   - **Done when:** Supertest shows:
     - the Admin can create, list, get and patch users, including the platform role; a duplicate email returns 409;
     - a Team Lead gets only the reduced user list (`id`, `name`, `email`);

@@ -7,6 +7,7 @@ import { apiRateLimiter } from './middleware/rateLimiter'
 import auditRoutes from './routes/auditRoutes'
 import authRoutes from './routes/authRoutes'
 import healthRoutes from './routes/healthRoutes'
+import userRoutes from './routes/userRoutes'
 
 const app = express()
 
@@ -20,6 +21,7 @@ app.use('/api', apiRateLimiter)
 app.use('/api/health', healthRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/audit-logs', auditRoutes)
+app.use('/api/users', userRoutes)
 
 app.use(notFoundHandler)
 app.use(errorHandler)
