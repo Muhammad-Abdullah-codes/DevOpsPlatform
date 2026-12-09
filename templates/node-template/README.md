@@ -1,6 +1,10 @@
-# node-template
+# {{PROJECT_NAME}}
 
-Node.js Express REST API application template for the DevOps Platform.
+{{PROJECT_DESCRIPTION}}
+
+- **Team:** {{TEAM_NAME}}
+- **Environment:** {{ENVIRONMENT}}
+- **Runtime:** Node.js (Express)
 
 ## Endpoints
 

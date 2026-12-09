@@ -46,7 +46,12 @@ These are the rules that a linter cannot enforce. Names, ports and namespaces ar
   - `tests/health.test.js` uses Supertest on the imported app, so tests never open a port.
 - **Python template:** FastAPI app in `app/main.py`, served by Uvicorn on port 8001. It exposes `GET /health` and `GET /api/info`. Tests live in `tests/` (pytest).
 - **Each template holds** its own `Dockerfile`, `.dockerignore`, `README.md`, `.github/workflows/ci.yml` and `.github/workflows/release.yml`. These are the only copies; there is no top-level `docker/` or `github-actions/` folder.
-- **Placeholders** that the project generator replaces use the syntax decided in T-6.3 (PD-4).
+- **Placeholders** that the project generator replaces use `{{TOKEN}}` syntax (ADR 0011, PD-4):
+  - `{{PROJECT_NAME}}` — project and repository slug (e.g. `customer-management`)
+  - `{{PROJECT_DESCRIPTION}}` — human-readable description
+  - `{{TEAM_NAME}}` — owning team name (e.g. `Alpha Development Team`)
+  - `{{ENVIRONMENT}}` — initial target environment (e.g. `staging`)
+  - Note: GitHub Actions `${{ ... }}` expressions are preserved and never treated as template placeholders.
 
 ## 5. Docker
 

@@ -1,7 +1,7 @@
 {
-  "name": "node-template",
+  "name": "{{PROJECT_NAME}}",
   "version": "1.0.0",
-  "description": "Node.js Express REST API template",
+  "description": "{{PROJECT_DESCRIPTION}}",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

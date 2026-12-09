@@ -1,6 +1,10 @@
-# python-template
+# {{PROJECT_NAME}}
 
-Python FastAPI REST API application template for the DevOps Platform.
+{{PROJECT_DESCRIPTION}}
+
+- **Team:** {{TEAM_NAME}}
+- **Environment:** {{ENVIRONMENT}}
+- **Runtime:** Python (FastAPI)
 
 ## Endpoints
 

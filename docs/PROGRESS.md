@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
@@ -19,6 +19,7 @@
   - T-2.3: Created `backend/.env` from `.env.example` with placeholder values (`change-me`); replace placeholders before using PostgreSQL/auth/GitHub App. Verified gitignored.
   - T-6.1 (PD-1): Pinned Node template dependencies (`express` 5.3.0, `vitest` 5.1.2, `supertest` 7.3.2).
   - T-6.2 (PD-17): Chose Python 3.12 (`3.12.10` locally) in proposed ADR `docs/decisions/0010-python-version.md`; pinned `fastapi==0.166.0`, `uvicorn==0.56.0`, `pytest==9.2.0`, `httpx==0.29.0`.
+  - T-6.3 (PD-4): Chose `{{TOKEN}}` syntax (`{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`) in proposed ADR `docs/decisions/0011-template-placeholders.md`.
 - **Versions installed:**
   - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`, Python `3.12.10`
   - Frontend: React `19.3.1`, Vite `8.4.2`, TypeScript `7.0.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0`, Vitest `5.1.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`
@@ -29,8 +30,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P6 (Project templates; P3-P5 blocked by Docker Desktop daemon). **Last completed:** T-6.2. **Next task:** T-6.3, template placeholders.
-- **Tasks done:** 13 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P6 (Project templates; P3-P5 blocked by Docker Desktop daemon). **Last completed:** T-6.3. **Next task:** T-6.4, `services/projectGenerator.ts`.
+- **Tasks done:** 14 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -45,6 +46,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-6.3 Template placeholders
+- Done: Decided PD-4 (`{{TOKEN}}` syntax: `{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`), wrote proposed ADR 0011, documented placeholders in `docs/CONVENTIONS.md` §4, and added them to both templates.
+- Files: `docs/decisions/0011-template-placeholders.md`, `docs/CONVENTIONS.md`, `templates/node-template/{package.json,src/app.js,README.md}`, `templates/python-template/{app/main.py,README.md}`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `templates/node-template`: `npm test` -> 2 passed; `templates/python-template`: `pytest` -> 2 passed.
+- Decisions/ADRs: `docs/decisions/0011-template-placeholders.md` (PD-4, Proposed — chosen during autonomous run, needs review).
+- Notes for next session: Start T-6.4 (`backend/src/services/projectGenerator.ts`).
 
 ### 2026-12-09: T-6.2 Python template
 - Done: Created `templates/python-template` (`app/main.py`, `app/__init__.py`, `tests/test_health.py`, `requirements.txt`, `pytest.ini`, `README.md`) with FastAPI on port 8001, created gitignored `.venv` with pinned packages, and wrote proposed ADR 0010 for PD-17.

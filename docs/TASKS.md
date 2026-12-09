@@ -157,7 +157,7 @@ Completion: **applications can be generated.**
 - [x] **T-6.2** Python template (Ph5 5.2).
   - Create `app/main.py` (FastAPI, port 8001, `/health`, `/api/info`), `tests/test_health.py`, `requirements.txt` and `README.md`. Decide PD-17.
   - **Done when:** `pytest` passes, and Uvicorn serves http://localhost:8001/health.
-- [ ] **T-6.3** Template placeholders.
+- [x] **T-6.3** Template placeholders.
   - Decide PD-4 and add the placeholders to both templates.
   - **Done when:** the placeholders are documented in CONVENTIONS §4, and both templates' tests still pass.
 - [ ] **T-6.4** `services/projectGenerator.ts` (Ph5 5.4).

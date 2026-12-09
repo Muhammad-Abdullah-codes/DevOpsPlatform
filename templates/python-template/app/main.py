@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 
 app = FastAPI(
-    title="python-template",
-    description="Python FastAPI REST API template",
+    title="{{PROJECT_NAME}}",
+    description="{{PROJECT_DESCRIPTION}}",
     version="1.0.0",
 )
 
@@ -11,15 +11,17 @@ app = FastAPI(
 def health():
     return {
         "status": "ok",
-        "service": "python-template",
+        "service": "{{PROJECT_NAME}}",
     }
 
 
 @app.get("/api/info")
 def info():
     return {
-        "name": "python-template",
-        "description": "Python FastAPI REST API template",
+        "name": "{{PROJECT_NAME}}",
+        "description": "{{PROJECT_DESCRIPTION}}",
+        "team": "{{TEAM_NAME}}",
+        "environment": "{{ENVIRONMENT}}",
         "version": "1.0.0",
         "runtime": "python",
     }
