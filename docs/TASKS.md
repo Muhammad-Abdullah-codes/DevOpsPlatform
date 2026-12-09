@@ -440,7 +440,7 @@ Completion: **the final evaluation is ready.**
 - [ ] **T-17.2** Rollback demonstration (St23 23.5, TC-11).
   - Deploy v1, then v2 (broken), then revert in `devops-deployments` and let Argo CD sync.
   - **Done when:** v1 is running again, and this is recorded in the report.
-- [ ] **T-17.3** MkDocs (St24 24.1, 24.4, 24.5).
+- [x] **T-17.3** MkDocs (St24 24.1, 24.4, 24.5).
   - Create `docs-venv` and install `mkdocs-material` (pinned). The root `mkdocs.yml` uses `docs/`, the Material theme and the Step 24.4 navigation. Internal specs and plans stay out of the nav unless chosen.
   - **Done when:** `mkdocs serve` serves http://127.0.0.1:8000 with search working.
 - [ ] **T-17.4** Portal pages (St24 24.3) in `docs/`.

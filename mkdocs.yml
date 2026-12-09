@@ -1,0 +1,31 @@
+site_name: DevOps Platform Documentation
+site_description: Internal Developer Platform documentation portal
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: installation.md
+      - Onboarding: onboarding.md
+  - Architecture: ARCHITECTURE.md
+  - Developer Guide: developer-guide.md
+  - Project Templates: project-creation.md
+  - Docker: docker-guide.md
+  - CI/CD: ci-cd-guide.md
+  - Kubernetes: kubernetes-guide.md
+  - Security: security-guide.md
+  - Monitoring: monitoring-guide.md
+  - Troubleshooting:
+      - Troubleshooting Guide: troubleshooting.md
+      - FAQ: faq.md

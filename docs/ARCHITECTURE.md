@@ -69,7 +69,7 @@ Versions are not given by the guide. Each version is **pinned and recorded here 
 | GitOps | Argo CD | set in T-13.2 |
 | IaC / cloud | Terraform, AWS CLI, AWS (VPC, IAM, EKS) | set in T-14.2 |
 | Observability | `kube-prometheus-stack` (Prometheus, Grafana, Alertmanager), Loki, Grafana Alloy | set in T-15.1, T-15.6 |
-| Docs | MkDocs + Material theme (`mkdocs-material`, in `docs-venv`) | set in T-17.3 |
+| Docs | MkDocs + Material theme (`mkdocs-material`, in `docs-venv`) | `mkdocs` `1.6.1`, `mkdocs-material` `9.8.2` (Python `3.12.10` in `docs-venv`, T-17.3) |
 | GitHub integration | GitHub App (installation tokens), GitHub REST API | T-7.1 |
 
 ## 3. Components and responsibilities

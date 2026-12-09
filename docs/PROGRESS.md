@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
@@ -39,12 +39,13 @@
   - Backend: Express `5.3.0`, TypeScript `7.0.2`, `pg` `8.23.1`, `bcrypt` `6.0.0`, `jsonwebtoken` `9.0.3`, `zod` `4.6.7`, `helmet` `9.0.0`, `express-rate-limit` `8.7.5`, `cors` `2.8.6`, `dotenv` `18.0.10`, `axios` `1.22.0`, `simple-git` `4.3.0`, Vitest `5.1.2`, Supertest `7.3.2`, `tsx` `4.23.15`, `nodemon` `3.1.14`
   - Node template: Express `5.3.0`, Vitest `5.1.2`, Supertest `7.3.2`
   - Python template: Python `3.12.10`, FastAPI `0.166.0`, Uvicorn `0.56.0`, pytest `9.2.0`, httpx `0.29.0` (in gitignored `.venv`)
+  - Docs: `mkdocs` `1.6.1`, `mkdocs-material` `9.8.2` (in gitignored `docs-venv`)
 - **Services required to run:** Docker Desktop (not currently running).
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P17 (Documentation; P3-P5, T-6.5, P7-P8, T-9.3 to T-17.2 blocked/skipped). **Last completed:** T-9.2. **Next task:** T-17.3, MkDocs.
-- **Tasks done:** 17 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P17 (Documentation; P3-P5, T-6.5, P7-P8, T-9.3 to T-17.2 blocked/skipped). **Last completed:** T-17.3. **Next task:** T-17.4, portal pages in `docs/`.
+- **Tasks done:** 18 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -59,6 +60,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-17.3 MkDocs
+- Done: Created gitignored `docs-venv`, installed `mkdocs==1.6.1` and `mkdocs-material==9.8.2`, created root `mkdocs.yml` pointing to `docs/` with the Material theme, search plugin, and Step 24.4 navigation (keeping internal specs out of nav and pointing Architecture to `ARCHITECTURE.md`), and pinned versions in `docs/ARCHITECTURE.md` §2.
+- Files: `mkdocs.yml`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md` (plus gitignored `docs-venv/`)
+- Verification: `.\docs-venv\Scripts\mkdocs.exe serve -a 127.0.0.1:8000` -> built in 3.24s, `/ARCHITECTURE/` returned HTTP 200, `/search/search_index.json` returned HTTP 200 (232 KB).
+- Decisions/ADRs: none
+- Notes for next session: Start T-17.4 (create the 11 portal pages in `docs/`).
 
 ### 2026-12-09: T-9.2 Python template `.github/workflows/ci.yml`
 - Done: Created `templates/python-template/.github/workflows/ci.yml` running on PRs to `main` (Python 3.12 setup per ADR 0010, `pip install -r requirements.txt`, `pytest`, Docker build check with no publishing, least-privilege `contents: read`, pinned `actions/checkout@v4` and `actions/setup-python@v5`).
