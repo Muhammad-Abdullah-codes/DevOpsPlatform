@@ -225,7 +225,7 @@ Completion: **both applications run in containers.**
 - [x] **T-8.1** Node Dockerfile and `.dockerignore` (Ph6 6.1, 6.3).
   - Use a pinned LTS image, a non-root user, production dependencies only, `EXPOSE 3000` and a `HEALTHCHECK`.
   - **Done when:** `docker build -t customer-management:local ./templates/node-template` succeeds, `docker run -d -p 3000:3000 --name customer-management customer-management:local` serves http://localhost:3000/health, and the process is not root.
-- [ ] **T-8.2** Python Dockerfile and `.dockerignore` (Ph6 6.2, 6.3).
+- [x] **T-8.2** Python Dockerfile and `.dockerignore` (Ph6 6.2, 6.3).
   - Port 8001.
   - **Done when:** `docker build -t inventory-management:local ./templates/python-template` succeeds, `docker run -d -p 8001:8001 --name inventory-management inventory-management:local` serves http://localhost:8001/health, and the process is not root.
 - [ ] **T-8.3** Container health.

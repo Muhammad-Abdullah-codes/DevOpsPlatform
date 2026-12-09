@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P8 (Docker; P7 blocked on USER T-7.1 GitHub App). **Last completed:** T-8.1. **Next task:** T-8.2, Python Dockerfile and `.dockerignore`.
-- **Tasks done:** 39 of 113. **Priorities done:** 6 of 17.
+- **Priority:** P8 (Docker; P7 blocked on USER T-7.1 GitHub App). **Last completed:** T-8.2. **Next task:** T-8.3, container health.
+- **Tasks done:** 40 of 113. **Priorities done:** 6 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-8.2 Python Dockerfile and `.dockerignore`
+- Done: Created `templates/python-template/Dockerfile` (`python:3.12.9-slim`, production deps only, non-root `USER appuser` uid 10001, `EXPOSE 8001`, `HEALTHCHECK` on `/health`) and `.dockerignore`; pinned base image in `docs/ARCHITECTURE.md` §2.
+- Files: `templates/python-template/Dockerfile`, `templates/python-template/.dockerignore`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `docker build -t inventory-management:local ./templates/python-template` succeeded; container running as `uid=10001(appuser)` (non-root); `Invoke-RestMethod http://127.0.0.1:8001/health` returned `{"status":"ok","service":"{{PROJECT_NAME}}"}`.
+- Decisions/ADRs: none
+- Notes for next session: Start T-8.3 (verify both containers show `healthy` in `docker ps`, then stop and remove them).
 
 ### 2026-12-09: T-8.1 Node Dockerfile and `.dockerignore`
 - Done: Created `templates/node-template/Dockerfile` (`node:22.14.0-alpine`, `npm ci --omit=dev`, non-root `USER node`, `EXPOSE 3000`, `HEALTHCHECK` on `/health`) and `.dockerignore`; pinned base image in `docs/ARCHITECTURE.md` §2.
