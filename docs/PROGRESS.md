@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P4 (Authentication). **Last completed:** T-4.2. **Next task:** T-4.3, token validation.
-- **Tasks done:** 27 of 113. **Priorities done:** 3 of 17.
+- **Priority:** P4 (Authentication). **Last completed:** T-4.3. **Next task:** T-4.4, authorisation.
+- **Tasks done:** 28 of 113. **Priorities done:** 3 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-4.3 Token validation
+- Done: Added `middleware/authenticate.ts` (loads user from DB on every request, checks `is_active` and `token_version`), `GET /api/auth/me`, and `POST /api/auth/logout` (increments `users.token_version`, returns 204), plus Supertest tests.
+- Files: `backend/src/middleware/authenticate.ts`, `backend/src/services/authService.ts`, `backend/src/controllers/authController.ts`, `backend/src/routes/authRoutes.ts`, `backend/src/routes/auth.test.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 6 test files / 25 tests passed (no token 401 TC-08, malformed 401, expired 401, deactivated user 401, valid token `/me` 200, reuse after logout 401).
+- Decisions/ADRs: none
+- Notes for next session: Start T-4.4 (`middleware/authorize.ts` for platform-role and DB-backed team-context authorisation).
 
 ### 2026-12-09: T-4.2 Login
 - Done: Selected PD-2 (`JWT_EXPIRES_IN=2h` + `users.token_version` revocation) in ADR 0008 and `.env.example`; implemented `utils/jwt.ts`, `services/authService.ts`, `controllers/authController.ts`, `routes/authRoutes.ts` (`POST /api/auth/login` with rate limiting and zod validation), and Supertest tests in `routes/auth.test.ts`.

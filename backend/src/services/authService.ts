@@ -84,3 +84,34 @@ export async function loginUser(
     },
   }
 }
+
+export async function getCurrentUser(userId: number): Promise<UserSummary> {
+  const userRes = await pool.query(
+    `SELECT id, name, email, platform_role
+     FROM users
+     WHERE id = $1 AND is_active = TRUE`,
+    [userId],
+  )
+
+  if (userRes.rows.length === 0) {
+    throw new AppError(401, 'Authentication required')
+  }
+
+  const row = userRes.rows[0]
+  const memberships = await getUserMemberships(userId)
+
+  return {
+    id: Number(row.id),
+    name: row.name as string,
+    email: row.email as string,
+    platformRole: row.platform_role as 'Admin' | 'User',
+    memberships,
+  }
+}
+
+export async function logoutUser(userId: number): Promise<void> {
+  await pool.query(
+    'UPDATE users SET token_version = token_version + 1 WHERE id = $1',
+    [userId],
+  )
+}

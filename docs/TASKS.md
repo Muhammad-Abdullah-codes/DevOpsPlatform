@@ -94,7 +94,7 @@ Completion: **users can log in.**
   - **Before any code,** decide PD-2 (token lifetime and logout behaviour: client-side removal vs server-side revocation) with the user, and move ADR 0008 from Proposed to Accepted.
   - Create `authController.ts` and `POST /api/auth/login` (bcrypt compare, JWT issue).
   - **Done when:** Supertest shows valid credentials return 200 with a token, and a wrong password or unknown email returns 401 (TC-07).
-- [ ] **T-4.3** Token validation.
+- [x] **T-4.3** Token validation.
   - Add the `authenticate` middleware, `GET /api/auth/me` and `POST /api/auth/logout`.
   - The `authenticate` middleware loads the user from the DB on every request.
   - **Done when:** Supertest shows that no token, a malformed token, an expired token or a deactivated user each return 401 (TC-08), and that a valid token reaches `/me`.
