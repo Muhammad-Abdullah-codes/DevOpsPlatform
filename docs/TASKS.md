@@ -137,7 +137,7 @@ Completion: **teams and members work.**
     - a duplicate member returns 409.
 - [x] **T-5.4** `Users.tsx` (Admin).
   - **Done when:** a user created in the UI appears in the list with the right platform role. A non-Admin does not see the page, and the API still returns 403.
-- [ ] **T-5.5** `Teams.tsx` and `TeamMembers.tsx`.
+- [x] **T-5.5** `Teams.tsx` and `TeamMembers.tsx`.
   - **Done when:** in the UI, the Admin creates a team and adds members as Team Lead or Developer. That team's Team Lead adds and removes Developers. The Team Lead role option is not offered to Team Leads, and the API still enforces this.
 - [ ] **T-5.6** Dashboard summary.
   - Add `GET /api/dashboard/summary` and wire it to the Dashboard (Ph3 3.4).

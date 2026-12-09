@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P5 (Team management). **Last completed:** T-5.4. **Next task:** T-5.5, `Teams.tsx` and `TeamMembers.tsx`.
-- **Tasks done:** 35 of 113. **Priorities done:** 4 of 17.
+- **Priority:** P5 (Team management). **Last completed:** T-5.5. **Next task:** T-5.6, dashboard summary.
+- **Tasks done:** 36 of 113. **Priorities done:** 4 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-5.5 `Teams.tsx` and `TeamMembers.tsx`
+- Done: Implemented `Teams.tsx` (Admin team creation + team list with Manage Members links) and `TeamMembers.tsx` (Admin assigns Team Lead/Developer and removes any member; Team Lead only offered Developer role and can only remove Developers), plus RTL tests in `Teams.test.tsx`.
+- Files: `frontend/src/pages/Teams.tsx`, `frontend/src/pages/TeamMembers.tsx`, `frontend/src/pages/Teams.test.tsx`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd frontend; npm test; npm run build` -> 4 test files / 9 tests passed, TypeScript + Vite build succeeded.
+- Decisions/ADRs: none
+- Notes for next session: Start T-5.6 (`GET /api/dashboard/summary` and wire to `Dashboard.tsx`).
 
 ### 2026-12-09: T-5.4 `Users.tsx` (Admin)
 - Done: Implemented Admin user management page `frontend/src/pages/Users.tsx` (list users, create user with platform role `User` or `Admin`, toggle active status, hides management UI for non-Admins) and RTL tests in `Users.test.tsx`.
