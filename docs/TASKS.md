@@ -372,7 +372,7 @@ Completion: **metrics and logs are available.**
 
 - [x] **T-15.1** Install `kube-prometheus-stack` in `monitoring` (St18 18.1 to 18.3), pinned chart.
   - **Done when:** every pod in `kubectl get pods -n monitoring` is ready.
-- [ ] **T-15.2** Grafana access (St18 18.4).
+- [x] **T-15.2** Grafana access (St18 18.4).
   - **Done when:** `kubectl port-forward svc/kube-prometheus-stack-grafana -n monitoring 3001:80` opens http://localhost:3001 and the login works.
 - [ ] **T-15.3** Application metrics.
   - Decide PD-11 and add the instrumentation and scrape configuration for both templates.

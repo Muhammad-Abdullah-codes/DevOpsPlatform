@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-12.2, T-12.3, T-13.2, T-15.1, T-16.2, T-16.3, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-12.2, T-12.3, T-13.2, T-15.1, T-15.2, T-16.2, T-16.3, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P15 (Monitoring and logging on kind). **Last completed:** T-15.1. **Next task:** T-15.2, Grafana access.
-- **Tasks done:** 54 of 113. **Priorities done:** 9 of 17.
+- **Priority:** P15 (Monitoring and logging on kind). **Last completed:** T-15.2. **Next task:** T-15.5, Prometheus alert rules.
+- **Tasks done:** 55 of 113. **Priorities done:** 9 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-15.2 Grafana access
+- Done: Verified Grafana `13.4.0` accessibility and admin login via `kubectl port-forward svc/kube-prometheus-stack-grafana -n monitoring 3001:80`.
+- Files: `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `GET http://127.0.0.1:3001/api/health` -> HTTP 200 (`database: ok`); `POST http://127.0.0.1:3001/login` -> HTTP 200 (`{"message":"Logged in","redirectUrl":"/"}`).
+- Decisions/ADRs: none
+- Notes for next session: Start T-15.5 (Prometheus alert rules in `monitoring/prometheus/` and live Alertmanager firing test), plus T-15.3/T-15.4/T-15.8.
 
 ### 2026-12-09: T-15.1 Install `kube-prometheus-stack` in `monitoring`
 - Done: Added `monitoring` namespace to `kubernetes/namespaces.yaml`, created `monitoring/prometheus/values-kube-prometheus-stack.yaml`, installed pinned `prometheus-community/kube-prometheus-stack` chart `94.6.0` in `monitoring`, and recorded version in `docs/ARCHITECTURE.md` §2.
