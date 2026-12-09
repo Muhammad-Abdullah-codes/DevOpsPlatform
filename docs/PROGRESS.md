@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
@@ -12,6 +12,15 @@
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1 and P3-P5)
   - T-8.1 to T-8.3 (blocked: Docker Desktop daemon is stopped; cannot verify `docker build`/`docker run`)
+  - T-9.3 to T-9.5 (skipped: depends on T-7.7 GitHub repos and GitHub Actions runs)
+  - T-10.1 to T-10.7 (blocked: `trivy` CLI is not installed; GitHub Actions/GHCR push and DB blocked)
+  - T-11.1 to T-11.5 (blocked: `kind` and `helm` CLIs not installed; Docker Desktop daemon stopped)
+  - T-12.1 to T-12.3 (blocked: `helm` CLI not installed; depends on P11 kind cluster)
+  - T-13.1 to T-13.7 (blocked: T-13.1 USER repo `devops-deployments`, GitHub/Argo CD/kind)
+  - T-14.1 to T-14.10 (blocked: T-14.1 USER AWS account, `terraform` and `aws` CLIs not installed, AWS/terraform apply forbidden in autonomous run)
+  - T-15.1 to T-15.8 (skipped: depends on P11 kind cluster and `helm`)
+  - T-16.1 to T-16.11 (skipped: depends on P3-P5, P11-P15)
+  - T-17.1, T-17.2 (skipped: depends on P3, P8-P13, P15-P16)
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
   - **Missing local CLI tools:** `kind`, `helm`, `trivy`, `terraform`, and `aws` are not installed on PATH. Action needed: install them when ready for P10 (Trivy), P11-P12 (kind, Helm), and P14 (Terraform, AWS CLI).
@@ -34,8 +43,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P9 (GitHub Actions CI; P3-P5, T-6.5, P7, P8 blocked/skipped). **Last completed:** T-9.1. **Next task:** T-9.2, Python template `.github/workflows/ci.yml`.
-- **Tasks done:** 16 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P17 (Documentation; P3-P5, T-6.5, P7-P8, T-9.3 to T-17.2 blocked/skipped). **Last completed:** T-9.2. **Next task:** T-17.3, MkDocs.
+- **Tasks done:** 17 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -50,6 +59,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-9.2 Python template `.github/workflows/ci.yml`
+- Done: Created `templates/python-template/.github/workflows/ci.yml` running on PRs to `main` (Python 3.12 setup per ADR 0010, `pip install -r requirements.txt`, `pytest`, Docker build check with no publishing, least-privilege `contents: read`, pinned `actions/checkout@v4` and `actions/setup-python@v5`).
+- Files: `templates/python-template/.github/workflows/ci.yml`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: PyYAML parse + structure check passed; `cd backend; npm test` -> 9 passed; reviewed against `docs/CONVENTIONS.md` §6.
+- Decisions/ADRs: none
+- Notes for next session: T-9.3 to T-17.2 are blocked/skipped (missing `trivy`/`kind`/`helm`/`terraform`/`aws`, Docker Desktop stopped, USER GitHub/AWS steps); proceed to T-17.3 (MkDocs).
 
 ### 2026-12-09: T-9.1 Node template `.github/workflows/ci.yml`
 - Done: Created `templates/node-template/.github/workflows/ci.yml` running on PRs to `main` (Node 22 setup, `npm ci`, `npm test`, Docker build check with no publishing, least-privilege `contents: read`, pinned `actions/checkout@v4` and `actions/setup-node@v4`).

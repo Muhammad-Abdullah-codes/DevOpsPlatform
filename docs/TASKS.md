@@ -238,7 +238,7 @@ Completion: **CI pipelines pass.**
 - [x] **T-9.1** Node template `.github/workflows/ci.yml`.
   - Runs on pull requests: Node setup, install, test, Docker build check. No publishing.
   - **Done when:** the workflow YAML is valid, and it is reviewed against CONVENTIONS §6.
-- [ ] **T-9.2** Python template `.github/workflows/ci.yml`.
+- [x] **T-9.2** Python template `.github/workflows/ci.yml`.
   - Python setup, install requirements, pytest, Docker build check.
   - **Done when:** the same conditions as T-9.1.
 - [ ] **T-9.3** Get the workflows into the demo repos.
