@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
@@ -34,8 +34,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P9 (GitHub Actions CI; P3-P5, T-6.5, P7, P8 blocked/skipped). **Last completed:** T-6.4. **Next task:** T-9.1, Node template `.github/workflows/ci.yml`.
-- **Tasks done:** 15 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P9 (GitHub Actions CI; P3-P5, T-6.5, P7, P8 blocked/skipped). **Last completed:** T-9.1. **Next task:** T-9.2, Python template `.github/workflows/ci.yml`.
+- **Tasks done:** 16 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -50,6 +50,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-9.1 Node template `.github/workflows/ci.yml`
+- Done: Created `templates/node-template/.github/workflows/ci.yml` running on PRs to `main` (Node 22 setup, `npm ci`, `npm test`, Docker build check with no publishing, least-privilege `contents: read`, pinned `actions/checkout@v4` and `actions/setup-node@v4`).
+- Files: `templates/node-template/.github/workflows/ci.yml`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: PyYAML parse + structure check passed; `cd backend; npm test` -> 9 passed (verified `projectGenerator` replaces `{{PROJECT_NAME}}` while keeping `${{ github.sha }}`); reviewed against `docs/CONVENTIONS.md` §6.
+- Decisions/ADRs: none
+- Notes for next session: Start T-9.2 (Python template `.github/workflows/ci.yml`).
 
 ### 2026-12-09: T-6.4 `services/projectGenerator.ts`
 - Done: Implemented `backend/src/services/projectGenerator.ts` with project name validation, filtered template copying, `{{TOKEN}}` replacement, unreplaced-placeholder check, and temp directory cleanup, plus Vitest tests in `projectGenerator.test.ts`.

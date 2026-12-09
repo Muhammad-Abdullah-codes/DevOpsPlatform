@@ -235,7 +235,7 @@ Completion: **both applications run in containers.**
 Guide: Ph7/St6 7.1 to 7.5, St15 15.1. Requirements: FR-6, FR-7.
 Completion: **CI pipelines pass.**
 
-- [ ] **T-9.1** Node template `.github/workflows/ci.yml`.
+- [x] **T-9.1** Node template `.github/workflows/ci.yml`.
   - Runs on pull requests: Node setup, install, test, Docker build check. No publishing.
   - **Done when:** the workflow YAML is valid, and it is reviewed against CONVENTIONS §6.
 - [ ] **T-9.2** Python template `.github/workflows/ci.yml`.
