@@ -32,7 +32,7 @@ Completion: **the portal opens and navigation works.**
   - Create `src/components`, `pages`, `layouts`, `services` and `context`.
   - Create `src/services/api.ts` with `baseURL: "http://localhost:5000/api"`.
   - **Done when:** the folders exist, `api.ts` compiles, and `npm run build` succeeds.
-- [ ] **T-1.5** Main layout, sidebar and routes (Ph3 3.3, 3.5).
+- [x] **T-1.5** Main layout, sidebar and routes (Ph3 3.3, 3.5).
   - Create a sidebar per ARCHITECTURE §6.
   - Create placeholder pages: Login, Dashboard, Teams, TeamMembers, Projects, CreateProject, ProjectDetails, Deployments, DeploymentDetails, Security, Monitoring, Users, Documentation.
   - **Done when:** every sidebar link opens its page in the browser without console errors, and an RTL test asserts that all sidebar links render.
