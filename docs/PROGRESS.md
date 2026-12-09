@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6
 - **Tasks skipped:** none yet
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
@@ -17,8 +17,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P1 (React frontend). **Last completed:** T-1.5. **Next task:** T-1.6, dashboard layout.
-- **Tasks done:** 5 of 113. **Priorities done:** 0 of 17.
+- **Priority:** P2 (Node.js backend). **Last completed:** T-1.6 (P1 complete). **Next task:** T-2.1, initialise the backend.
+- **Tasks done:** 6 of 113. **Priorities done:** 1 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -33,6 +33,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-1.6 Dashboard layout
+- Done: Built the six dashboard widgets (Total Projects, Total Teams, Active Deployments, Failed Deployments, Recent Project Activities, Deployment Status) with placeholder values and added an RTL test verifying all six widget labels. P1 complete.
+- Files: `frontend/src/pages/Dashboard.tsx`, `frontend/src/pages/Dashboard.test.tsx`, `frontend/src/index.css`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd frontend; npm test; npm run build` -> 2 test files / 3 tests passed, TypeScript + Vite build succeeded.
+- Decisions/ADRs: none
+- Notes for next session: Start P2 with T-2.1 (initialise the Node.js backend).
 
 ### 2026-12-09: T-1.5 Main layout, sidebar and routes
 - Done: Created `Sidebar.tsx`, `MainLayout.tsx`, all 13 placeholder pages per ARCHITECTURE §6, configured React Router routes in `App.tsx`, and added RTL navigation tests in `App.test.tsx`.

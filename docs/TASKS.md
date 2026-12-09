@@ -36,7 +36,7 @@ Completion: **the portal opens and navigation works.**
   - Create a sidebar per ARCHITECTURE §6.
   - Create placeholder pages: Login, Dashboard, Teams, TeamMembers, Projects, CreateProject, ProjectDetails, Deployments, DeploymentDetails, Security, Monitoring, Users, Documentation.
   - **Done when:** every sidebar link opens its page in the browser without console errors, and an RTL test asserts that all sidebar links render.
-- [ ] **T-1.6** Dashboard layout (Ph3 3.4).
+- [x] **T-1.6** Dashboard layout (Ph3 3.4).
   - Show widgets for total projects, total teams, active deployments, failed deployments, recent project activities and deployment status. Use placeholder values; they are wired up in T-5.6.
   - **Done when:** the dashboard shows all six widgets, and an RTL test checks their labels.
 
