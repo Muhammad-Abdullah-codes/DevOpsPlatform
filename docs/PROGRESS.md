@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -30,7 +30,7 @@
   - T-6.2 (PD-17): Chose Python 3.12 (`3.12.10` locally) in proposed ADR `docs/decisions/0010-python-version.md`; pinned `fastapi==0.166.0`, `uvicorn==0.56.0`, `pytest==9.2.0`, `httpx==0.29.0`.
   - T-6.3 (PD-4): Chose `{{TOKEN}}` syntax (`{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`) in proposed ADR `docs/decisions/0011-template-placeholders.md`.
 - **Versions installed:**
-  - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`, Python `3.12.10`
+  - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`, Python `3.12.10`, Trivy `0.77.0`
   - Database: `postgres:16.8-alpine` (running via Docker Compose)
   - Frontend: React `19.3.1`, Vite `8.4.2`, TypeScript `7.0.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0`, Vitest `5.1.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`
   - Backend: Express `5.3.0`, TypeScript `7.0.2`, `pg` `8.23.1`, `bcrypt` `6.0.0`, `jsonwebtoken` `9.0.3`, `zod` `4.6.7`, `helmet` `9.0.0`, `express-rate-limit` `8.7.5`, `cors` `2.8.6`, `dotenv` `18.0.10`, `axios` `1.22.0`, `simple-git` `4.3.0`, Vitest `5.1.2`, Supertest `7.3.2`, `tsx` `4.23.15`, `nodemon` `3.1.14`
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P10 (Trivy; P7 & T-9.3..T-9.5 blocked on GitHub). **Last completed:** T-8.3 (P8 complete). **Next task:** T-10.1, local Trivy.
-- **Tasks done:** 41 of 113. **Priorities done:** 7 of 17.
+- **Priority:** P11 (Kubernetes local, kind; T-10.2..T-10.7 blocked on GitHub/GHCR). **Last completed:** T-10.1. **Next task:** T-11.1, install kind & Helm and create the kind cluster.
+- **Tasks done:** 42 of 113. **Priorities done:** 7 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-10.1 Local Trivy
+- Done: Installed Trivy `0.77.0` via `winget` (`AquaSecurity.Trivy`), recorded pinned version in `docs/ARCHITECTURE.md` §2, and ran a local container image vulnerability scan on `customer-management:local`.
+- Files: `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `trivy --version` -> `Version: 0.77.0`; `trivy image --timeout 20m customer-management:local` -> downloaded vulnerability DB and printed full report (exit 0).
+- Decisions/ADRs: none
+- Notes for next session: T-10.2 to T-10.7 require GitHub Actions/GHCR/USER branch protection; proceed to P11 starting with T-11.1 (install kind & Helm and create the local kind cluster).
 
 ### 2026-12-09: T-8.3 Container health
 - Done: Verified both `customer-management` (`:3000`) and `inventory-management` (`:8001`) reported `(healthy)` in `docker ps`, then stopped and removed both test containers. P8 complete.

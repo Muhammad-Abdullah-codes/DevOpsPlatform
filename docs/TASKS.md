@@ -254,7 +254,7 @@ Completion: **CI pipelines pass.**
 Guide: St16 16.1 to 16.5, St15 15.2 to 15.4, Ph8/St7 8.1, 8.2. Requirements: FR-6, FR-8, FR-18. ADR 0005.
 Completion: **security scans work, and CRITICAL/HIGH findings block publishing.**
 
-- [ ] **T-10.1** Local Trivy (St16 16.1, 16.2).
+- [x] **T-10.1** Local Trivy (St16 16.1, 16.2).
   - **Done when:** `trivy --version` works, and `trivy image customer-management:local` prints a report.
 - [ ] **T-10.2** Node template `release.yml`.
   - On push to `main`: test, build with tag `${{ github.sha }}`, Trivy (pinned action, `CRITICAL,HIGH`, `exit-code: '1'`), GHCR login with `GITHUB_TOKEN` (`contents: read`, `packages: write`), then push `ghcr.io/OWNER/customer-management:<sha>`.
