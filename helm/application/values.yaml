@@ -1,0 +1,40 @@
+replicaCount: 1
+
+team: alpha
+environment: staging
+
+image:
+  repository: customer-management
+  tag: "0000000"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+service:
+  type: ClusterIP
+  port: 3000
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+
+probes:
+  path: /health
+  readinessInitialDelaySeconds: 3
+  readinessPeriodSeconds: 5
+  livenessInitialDelaySeconds: 10
+  livenessPeriodSeconds: 10
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+config:
+  APP_ENV: staging
+
+secretName: ""

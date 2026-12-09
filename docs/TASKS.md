@@ -300,7 +300,7 @@ Completion: **applications deploy locally.**
 Guide: Ph10 10.4, 10.5, St17 17.2. Requirement: FR-9.
 Completion: **applications deploy using the reusable chart.**
 
-- [ ] **T-12.1** Chart `helm/application`.
+- [x] **T-12.1** Chart `helm/application`.
   - Create `Chart.yaml` and `values.yaml`, plus `templates/deployment.yaml`, `templates/service.yaml` and `templates/configmap.yaml` (one `templates/` folder; ADR 0003).
   - **Done when:** `helm lint ./helm/application` passes, and `helm template` renders for both apps.
 - [ ] **T-12.2** `customer-management` via Helm.
