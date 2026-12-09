@@ -6,7 +6,7 @@ Source: guide Steps 3.6 Testing, 4.6 Testing, 7.5, 13.5, 14.4, 15.4, 17.6, 20.5,
 
 | Area | Framework | Command |
 | --- | --- | --- |
-| Frontend components (`frontend/`) | Vitest + React Testing Library | Set in T-1.3 (record it in `CLAUDE.md`) |
+| Frontend components (`frontend/`) | Vitest + React Testing Library | `cd frontend; npm test` |
 | Backend units (`backend/`) | Vitest | Set in T-2.1 |
 | Backend HTTP and integration | Supertest (imports `app` from `src/app.ts`) | Same as backend |
 | Node template | Vitest + Supertest (`tests/health.test.js` imports `src/app.js`; no listening server) | Set in T-6.1 |

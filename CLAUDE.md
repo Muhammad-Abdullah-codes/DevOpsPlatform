@@ -46,7 +46,7 @@ When to read the other docs:
 
 Commands are added here by the task that creates them. Until then, they are not available.
 
-- Frontend dev server: `cd frontend; npm run dev` (T-1.2). Frontend tests: set in T-1.3.
+- Frontend dev server: `cd frontend; npm run dev` (T-1.2). Frontend tests: `cd frontend; npm test` (T-1.3).
 - Backend dev server and tests: set in T-2.1.
 - Database: `docker compose up -d` and `docker compose ps` (T-3.1).
 - Python template tests: `cd templates/python-template; pytest` (T-6.2).

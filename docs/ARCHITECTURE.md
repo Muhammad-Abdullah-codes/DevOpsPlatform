@@ -61,7 +61,7 @@ Versions are not given by the guide. Each version is **pinned and recorded here 
 | Portal | React + TypeScript, Vite (`react-ts` template), React Router, Axios, Lucide (`lucide-react`) | React `19.3.1`, TypeScript `7.0.2`, Vite `8.4.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0` |
 | Backend | Node.js, Express, TypeScript, `tsx`, `nodemon`, `pg`, `bcrypt`, `jsonwebtoken`, `zod`, `helmet`, `express-rate-limit`, `cors`, `dotenv`, `axios`, `simple-git` | PD-1, set in T-2.1 |
 | Database | PostgreSQL (Docker Compose, named volume) | PD-1, set in T-3.1 |
-| Tests | Vitest, Supertest, React Testing Library, pytest | PD-1, set in T-1.3, T-2.1, T-6.1, T-6.2 |
+| Tests | Vitest, Supertest, React Testing Library, pytest | Vitest `5.1.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1` (frontend, T-1.3); Supertest/pytest set in T-2.1, T-6.1, T-6.2 |
 | Templates | Node.js + Express (JavaScript); Python + FastAPI | PD-1, PD-17, set in T-6.1, T-6.2 |
 | Containers | Docker Desktop, Dockerfiles inside each template | set in T-8.1, T-8.2 |
 | CI/CD | GitHub Actions (`ci.yml`, `release.yml`), GHCR, Trivy (`aquasecurity/trivy-action` pinned to a release or commit SHA) | set in T-9.1, T-10.2 |

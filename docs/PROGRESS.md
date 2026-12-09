@@ -2,22 +2,23 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2
+- **Tasks completed:** T-1.1, T-1.2, T-1.3
 - **Tasks skipped:** none yet
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
 - **Needs review:**
   - T-1.1: `node`, `npm`, `git`, `docker`, and `docker compose` all printed versions, meeting the "Done when" line, but Docker Desktop daemon itself is not running (recorded in Blockers above).
   - T-1.2 (PD-1): Pinned frontend versions (`react` 19.3.1, `vite` 8.4.2, `typescript` 7.0.2, `react-router-dom` 7.18.7, `axios` 1.22.0, `lucide-react` 1.89.0) in `frontend/package.json` and `docs/ARCHITECTURE.md` §2.
+  - T-1.3 (PD-1): Pinned frontend test tools (`vitest` 5.1.2, `@testing-library/react` 16.3.3, `@testing-library/jest-dom` 8.0.0, `jsdom` 31.0.1).
 - **Versions installed:**
   - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`
-  - Frontend: React `19.3.1`, Vite `8.4.2`, TypeScript `7.0.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0`
+  - Frontend: React `19.3.1`, Vite `8.4.2`, TypeScript `7.0.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0`, Vitest `5.1.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`
 - **Services required to run:** Docker Desktop (not currently running).
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P1 (React frontend). **Last completed:** T-1.2. **Next task:** T-1.3, set up Vitest and React Testing Library.
-- **Tasks done:** 2 of 113. **Priorities done:** 0 of 17.
+- **Priority:** P1 (React frontend). **Last completed:** T-1.3. **Next task:** T-1.4, create the folders and the API service.
+- **Tasks done:** 3 of 113. **Priorities done:** 0 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -32,6 +33,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-1.3 Set up Vitest and React Testing Library
+- Done: Installed `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, and `jsdom` with exact versions, added `vitest.config.ts`, `src/test/setup.ts`, `src/App.test.tsx`, and `"test": "vitest run"`, and recorded the test command in `CLAUDE.md` and `docs/TESTING.md`.
+- Files: `frontend/package.json`, `frontend/package-lock.json`, `frontend/vitest.config.ts`, `frontend/src/test/setup.ts`, `frontend/src/App.test.tsx`, `CLAUDE.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd frontend; npm test` -> 1 test file passed, 1 test passed; `npm run build` -> passed.
+- Decisions/ADRs: PD-1 test versions pinned in `docs/ARCHITECTURE.md` §2.
+- Notes for next session: Start T-1.4 (create frontend folders and `src/services/api.ts`).
 
 ### 2026-12-09: T-1.2 Scaffold the Vite React + TypeScript app
 - Done: Removed `frontend/.gitkeep`, scaffolded Vite `react-ts` template, installed `axios`, `react-router-dom`, and `lucide-react`, pinned exact versions in `frontend/package.json` and `docs/ARCHITECTURE.md` §2.

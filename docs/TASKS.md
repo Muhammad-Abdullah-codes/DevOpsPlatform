@@ -26,7 +26,7 @@ Completion: **the portal opens and navigation works.**
   - In `frontend/`, run `npm install`, then `npm install axios react-router-dom lucide-react`.
   - Pin the versions in ARCHITECTURE §2 (PD-1).
   - **Done when:** `npm run dev` serves the app at http://localhost:5173.
-- [ ] **T-1.3** Set up Vitest and React Testing Library (ADR 0002).
+- [x] **T-1.3** Set up Vitest and React Testing Library (ADR 0002).
   - **Done when:** `npm test` runs one smoke test that renders the app and passes. The test command is recorded in CLAUDE.md.
 - [ ] **T-1.4** Create the folders and the API service (Ph3 3.2, 3.6).
   - Create `src/components`, `pages`, `layouts`, `services` and `context`.
