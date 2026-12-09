@@ -370,7 +370,7 @@ Completion: **cloud infrastructure works, and it is destroyed after verification
 Guide: St18 18.1 to 18.6, St19 19.1 to 19.5. Requirements: FR-11, FR-12.
 Completion: **metrics and logs are available.**
 
-- [ ] **T-15.1** Install `kube-prometheus-stack` in `monitoring` (St18 18.1 to 18.3), pinned chart.
+- [x] **T-15.1** Install `kube-prometheus-stack` in `monitoring` (St18 18.1 to 18.3), pinned chart.
   - **Done when:** every pod in `kubectl get pods -n monitoring` is ready.
 - [ ] **T-15.2** Grafana access (St18 18.4).
   - **Done when:** `kubectl port-forward svc/kube-prometheus-stack-grafana -n monitoring 3001:80` opens http://localhost:3001 and the login works.
