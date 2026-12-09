@@ -63,7 +63,7 @@ Versions are not given by the guide. Each version is **pinned and recorded here 
 | Database | PostgreSQL (Docker Compose, named volume) | `postgres:16.8-alpine` (T-3.1) |
 | Tests | Vitest, Supertest, React Testing Library, pytest | Vitest `5.1.2`, Supertest `7.3.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`, pytest `9.2.0` |
 | Templates | Node.js + Express (JavaScript); Python + FastAPI | Node.js `v22.22.2` + Express `5.3.0` (T-6.1); Python `3.12.10` + FastAPI `0.166.0` + Uvicorn `0.56.0` (T-6.2, ADR 0010) |
-| Containers | Docker Desktop, Dockerfiles inside each template | set in T-8.1, T-8.2 |
+| Containers | Docker Desktop, Dockerfiles inside each template | Docker `29.8.0`, Node base `node:22.14.0-alpine` (T-8.1); Python base set in T-8.2 |
 | CI/CD | GitHub Actions (`ci.yml`, `release.yml`), GHCR, Trivy (`aquasecurity/trivy-action` pinned to a release or commit SHA) | `actions/checkout@v4`, `actions/setup-node@v4` (T-9.1), `actions/setup-python@v5` (T-9.2); Trivy action set in T-10.2 |
 | Kubernetes | kind (local), Amazon EKS (cloud), kubectl, Helm | set in T-11.1 |
 | GitOps | Argo CD | set in T-13.2 |
