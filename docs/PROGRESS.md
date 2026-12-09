@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4
 - **Tasks skipped:** none yet
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
@@ -20,8 +20,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P2 (Node.js backend). **Last completed:** T-2.3. **Next task:** T-2.4, 404 handler, error handler and rate limiting.
-- **Tasks done:** 9 of 113. **Priorities done:** 1 of 17.
+- **Priority:** P2 (Node.js backend). **Last completed:** T-2.4. **Next task:** T-2.5, connect the frontend to the backend.
+- **Tasks done:** 10 of 113. **Priorities done:** 1 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -36,6 +36,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-2.4 404 handler, error handler and rate limiting
+- Done: Added `AppError`, `apiRateLimiter` on `/api`, `notFoundHandler` (404 JSON), and `errorHandler` (500 JSON without stack traces) following `docs/API.md` §2 and `docs/CONVENTIONS.md` §2, plus Supertest tests.
+- Files: `backend/src/utils/AppError.ts`, `backend/src/middleware/rateLimiter.ts`, `backend/src/middleware/notFoundHandler.ts`, `backend/src/middleware/errorHandler.ts`, `backend/src/middleware/errorHandler.test.ts`, `backend/src/app.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 2 test files / 5 tests passed.
+- Decisions/ADRs: none
+- Notes for next session: Start T-2.5 (connect frontend dashboard to `/api/health`).
 
 ### 2026-12-09: T-2.3 Express server with the health endpoint
 - Done: Configured `helmet`, `cors({ origin: FRONTEND_URL })`, `express.json()`, and `GET /api/health`; added Supertest test `src/routes/health.test.ts`; created gitignored `backend/.env` from `.env.example` with placeholder values.

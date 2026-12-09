@@ -56,7 +56,7 @@ Completion: **the APIs work.**
   - Set up `helmet`, `cors({ origin: FRONTEND_URL })`, JSON parsing and `GET /api/health` on port 5000.
   - Create `backend/.env` from `.env.example` (the user does this; Claude cannot read it).
   - **Done when:** `npm run dev` logs "Backend running on port 5000", `Invoke-RestMethod http://localhost:5000/api/health` returns `status: success`, and a Supertest test passes.
-- [ ] **T-2.4** 404 handler, error handler and rate limiting.
+- [x] **T-2.4** 404 handler, error handler and rate limiting.
   - Use the JSON error format from API.md §2, and apply `express-rate-limit` to `/api`.
   - **Done when:** Supertest shows that an unknown route returns a 404 JSON error and that a thrown error returns a 500 JSON error without a stack trace.
 - [ ] **T-2.5** Connect the frontend to the backend (Ph3 3.6 Testing).
