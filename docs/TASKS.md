@@ -44,7 +44,7 @@ Completion: **the portal opens and navigation works.**
 Guide: Ph4 4.1 to 4.3, 4.6. Requirement: base for all FRs.
 Completion: **the APIs work.**
 
-- [ ] **T-2.1** Initialise the backend (Ph4 4.1).
+- [x] **T-2.1** Initialise the backend (Ph4 4.1).
   - Delete `backend/.gitkeep`, then run `npm init -y`.
   - Install the guide's packages, plus `vitest` and `supertest` and the TypeScript `@types/*` packages they need. **List these in the plan for approval.**
   - Add `tsconfig.json` and the `dev`, `build` and `test` scripts. Pin the versions (PD-1).

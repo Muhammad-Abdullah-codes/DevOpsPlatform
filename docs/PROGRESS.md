@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1
 - **Tasks skipped:** none yet
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
@@ -10,15 +10,17 @@
   - T-1.1: `node`, `npm`, `git`, `docker`, and `docker compose` all printed versions, meeting the "Done when" line, but Docker Desktop daemon itself is not running (recorded in Blockers above).
   - T-1.2 (PD-1): Pinned frontend versions (`react` 19.3.1, `vite` 8.4.2, `typescript` 7.0.2, `react-router-dom` 7.18.7, `axios` 1.22.0, `lucide-react` 1.89.0) in `frontend/package.json` and `docs/ARCHITECTURE.md` §2.
   - T-1.3 (PD-1): Pinned frontend test tools (`vitest` 5.1.2, `@testing-library/react` 16.3.3, `@testing-library/jest-dom` 8.0.0, `jsdom` 31.0.1).
+  - T-2.1 (PD-1): Pinned backend dependencies (Express 5.3.0, TypeScript 7.0.2, pg 8.23.1, bcrypt 6.0.0, jsonwebtoken 9.0.3, zod 4.6.7, helmet 9.0.0, express-rate-limit 8.7.5, cors 2.8.6, dotenv 18.0.10, axios 1.22.0, simple-git 4.3.0, vitest 5.1.2, supertest 7.3.2, tsx 4.23.15, nodemon 3.1.14) and `@types/*` packages.
 - **Versions installed:**
   - Node.js `v22.22.2`, npm `11.14.1`, Git `2.51.0.windows.1`, Docker `29.8.0` (build `88096ef`), Docker Compose `v5.5.1`
   - Frontend: React `19.3.1`, Vite `8.4.2`, TypeScript `7.0.2`, `react-router-dom` `7.18.7`, `axios` `1.22.0`, `lucide-react` `1.89.0`, Vitest `5.1.2`, `@testing-library/react` `16.3.3`, `@testing-library/jest-dom` `8.0.0`, `jsdom` `31.0.1`
+  - Backend: Express `5.3.0`, TypeScript `7.0.2`, `pg` `8.23.1`, `bcrypt` `6.0.0`, `jsonwebtoken` `9.0.3`, `zod` `4.6.7`, `helmet` `9.0.0`, `express-rate-limit` `8.7.5`, `cors` `2.8.6`, `dotenv` `18.0.10`, `axios` `1.22.0`, `simple-git` `4.3.0`, Vitest `5.1.2`, Supertest `7.3.2`, `tsx` `4.23.15`, `nodemon` `3.1.14`
 - **Services required to run:** Docker Desktop (not currently running).
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P2 (Node.js backend). **Last completed:** T-1.6 (P1 complete). **Next task:** T-2.1, initialise the backend.
-- **Tasks done:** 6 of 113. **Priorities done:** 1 of 17.
+- **Priority:** P2 (Node.js backend). **Last completed:** T-2.1. **Next task:** T-2.2, backend structure.
+- **Tasks done:** 7 of 113. **Priorities done:** 1 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -33,6 +35,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-2.1 Initialise the backend
+- Done: Removed `backend/.gitkeep`, ran `npm init -y`, installed all guide + ADR 0002 packages and `@types/*` with exact versions, added `tsconfig.json`, `vitest.config.mts`, and `dev`/`build`/`start`/`test` scripts, and pinned versions in `docs/ARCHITECTURE.md` §2.
+- Files: `backend/package.json`, `backend/package-lock.json`, `backend/tsconfig.json`, `backend/vitest.config.mts`, `CLAUDE.md`, `docs/TESTING.md`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> both exited 0 cleanly (0 tests).
+- Decisions/ADRs: PD-1 backend versions pinned in `docs/ARCHITECTURE.md` §2.
+- Notes for next session: Start T-2.2 (backend folder structure + `src/app.ts` and `src/server.ts`).
 
 ### 2026-12-09: T-1.6 Dashboard layout
 - Done: Built the six dashboard widgets (Total Projects, Total Teams, Active Deployments, Failed Deployments, Recent Project Activities, Deployment Status) with placeholder values and added an RTL test verifying all six widget labels. P1 complete.
