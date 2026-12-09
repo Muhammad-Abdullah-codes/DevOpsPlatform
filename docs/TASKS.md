@@ -76,7 +76,7 @@ Completion: **data is saved and retrieved.**
 - [x] **T-3.3** Write `database/schema.sql` (Ph4 4.5).
   - Decide PD-16 (how schema changes are applied later).
   - **Done when:** applying it to an empty `devops_platform` (via `docker compose exec postgres psql ...`) gives no errors, and `\dt` lists exactly 11 tables.
-- [ ] **T-3.4** Database connection (Ph4 4.4).
+- [x] **T-3.4** Database connection (Ph4 4.4).
   - Create `src/config/database.ts` with a `pg` Pool built from `DATABASE_URL`. `/api/health` reports the database status.
   - **Done when:** health shows the database connected. After `docker compose stop postgres`, health reports a connection failure without crashing (TC-12 rehearsal).
 - [ ] **T-3.5** Seed the reference data.

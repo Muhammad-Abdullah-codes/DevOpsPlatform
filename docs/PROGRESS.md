@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-6.1, T-6.2, T-6.3, T-6.4, T-9.1, T-9.2, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -23,6 +23,7 @@
   - T-2.3: Created `backend/.env` from `.env.example` with placeholder values (`change-me`); replace placeholders before production/GitHub use. Verified gitignored.
   - T-3.1 (PD-1): Pinned PostgreSQL image `postgres:16.8-alpine` in `docker-compose.yml` and created gitignored root `.env` from `.env.example` with placeholder credentials (`devops` / `change-me` / `devops_platform`).
   - T-3.3 (PD-16): Chose canonical `database/schema.sql` + optional numbered `database/migrations/` SQL files without ORM in proposed ADR `docs/decisions/0012-schema-change-policy.md`.
+  - T-3.4: Normalized `@localhost:` to `@127.0.0.1:` in `backend/src/config/database.ts` to avoid Windows Node 22 + Docker Desktop IPv6 (`::1`) relay timeouts.
   - T-6.1 (PD-1): Pinned Node template dependencies (`express` 5.3.0, `vitest` 5.1.2, `supertest` 7.3.2).
   - T-6.2 (PD-17): Chose Python 3.12 (`3.12.10` locally) in proposed ADR `docs/decisions/0010-python-version.md`; pinned `fastapi==0.166.0`, `uvicorn==0.56.0`, `pytest==9.2.0`, `httpx==0.29.0`.
   - T-6.3 (PD-4): Chose `{{TOKEN}}` syntax (`{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`) in proposed ADR `docs/decisions/0011-template-placeholders.md`.
@@ -38,8 +39,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P3 (PostgreSQL). **Last completed:** T-3.3. **Next task:** T-3.4, database connection.
-- **Tasks done:** 23 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P3 (PostgreSQL). **Last completed:** T-3.4. **Next task:** T-3.5, seed the reference data.
+- **Tasks done:** 24 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -54,6 +55,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-3.4 Database connection
+- Done: Created `backend/src/config/database.ts` (`pg` Pool built from `DATABASE_URL`, idle error handler, `checkDatabaseHealth()`), updated `GET /api/health` to report database status (`200` connected / `503` disconnected), and updated Supertest tests.
+- Files: `backend/src/config/database.ts`, `backend/src/routes/healthRoutes.ts`, `backend/src/routes/health.test.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 10 passed; live TC-12 rehearsal: `/api/health` returned HTTP 200 (`database: connected`), returned HTTP 503 without crashing after `docker compose stop postgres`, and recovered to HTTP 200 after `docker compose start postgres`.
+- Decisions/ADRs: none
+- Notes for next session: Start T-3.5 (seed reference data: `templates` and `environments`).
 
 ### 2026-12-09: T-3.3 Write `database/schema.sql`
 - Done: Removed `database/.gitkeep`, wrote `database/schema.sql` implementing all 11 tables, constraints, indexes, `set_updated_at()` triggers, and the `audit_logs` append-only trigger, and wrote proposed ADR 0012 for PD-16.
