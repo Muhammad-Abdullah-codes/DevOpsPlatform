@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devops-system
+  labels:
+    app.kubernetes.io/part-of: devops-platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: alpha-staging
+  labels:
+    team: alpha
+    environment: staging
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: beta-staging
+  labels:
+    team: beta
+    environment: staging

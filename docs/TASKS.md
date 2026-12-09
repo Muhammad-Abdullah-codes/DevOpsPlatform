@@ -284,7 +284,7 @@ Completion: **applications deploy locally.**
 - [x] **T-11.1** Install the tools and the cluster.
   - Install kubectl, kind and Helm (pin the versions), and create the kind cluster (PD-15).
   - **Done when:** `kubectl get nodes` shows the node `Ready`.
-- [ ] **T-11.2** Namespaces (Ph10 10.2).
+- [x] **T-11.2** Namespaces (Ph10 10.2).
   - Create the `devops-system`, `alpha-staging` and `beta-staging` manifests in `kubernetes/`.
   - **Done when:** `kubectl get ns` lists all three.
 - [ ] **T-11.3** `customer-management` manifests (Ph10 10.3).
