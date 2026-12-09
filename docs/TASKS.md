@@ -28,7 +28,7 @@ Completion: **the portal opens and navigation works.**
   - **Done when:** `npm run dev` serves the app at http://localhost:5173.
 - [x] **T-1.3** Set up Vitest and React Testing Library (ADR 0002).
   - **Done when:** `npm test` runs one smoke test that renders the app and passes. The test command is recorded in CLAUDE.md.
-- [ ] **T-1.4** Create the folders and the API service (Ph3 3.2, 3.6).
+- [x] **T-1.4** Create the folders and the API service (Ph3 3.2, 3.6).
   - Create `src/components`, `pages`, `layouts`, `services` and `context`.
   - Create `src/services/api.ts` with `baseURL: "http://localhost:5000/api"`.
   - **Done when:** the folders exist, `api.ts` compiles, and `npm run build` succeeds.

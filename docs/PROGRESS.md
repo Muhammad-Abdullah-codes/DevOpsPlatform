@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4
 - **Tasks skipped:** none yet
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
@@ -17,8 +17,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P1 (React frontend). **Last completed:** T-1.3. **Next task:** T-1.4, create the folders and the API service.
-- **Tasks done:** 3 of 113. **Priorities done:** 0 of 17.
+- **Priority:** P1 (React frontend). **Last completed:** T-1.4. **Next task:** T-1.5, main layout, sidebar and routes.
+- **Tasks done:** 4 of 113. **Priorities done:** 0 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -33,6 +33,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-1.4 Create frontend folders and API service
+- Done: Created `frontend/src/{components,pages,layouts,services,context}` and `frontend/src/services/api.ts` configured with `baseURL: "http://localhost:5000/api"`.
+- Files: `frontend/src/services/api.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd frontend; npm run build; npm test` -> TypeScript + Vite build succeeded, 1 test passed.
+- Decisions/ADRs: none
+- Notes for next session: Start T-1.5 (main layout, sidebar and routes).
 
 ### 2026-12-09: T-1.3 Set up Vitest and React Testing Library
 - Done: Installed `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, and `jsdom` with exact versions, added `vitest.config.ts`, `src/test/setup.ts`, `src/App.test.tsx`, and `"test": "vitest run"`, and recorded the test command in `CLAUDE.md` and `docs/TESTING.md`.
