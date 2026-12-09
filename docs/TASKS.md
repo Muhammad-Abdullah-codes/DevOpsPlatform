@@ -163,7 +163,7 @@ Completion: **applications can be generated.**
 - [x] **T-6.4** `services/projectGenerator.ts` (Ph5 5.4).
   - It validates the name, copies the template to a temporary directory, replaces the placeholders and returns the project info.
   - **Done when:** Vitest shows an invalid name is rejected, the output contains no unreplaced placeholders, and the temporary directory is cleaned up.
-- [ ] **T-6.5** Template selection (Ph5 5.3).
+- [x] **T-6.5** Template selection (Ph5 5.3).
   - Add `GET /api/templates` and template cards in `CreateProject.tsx` ("Node.js REST API: Express application", "Python REST API: FastAPI application").
   - **Done when:** the page lists both templates from the API.
 

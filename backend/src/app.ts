@@ -9,6 +9,7 @@ import authRoutes from './routes/authRoutes'
 import dashboardRoutes from './routes/dashboardRoutes'
 import healthRoutes from './routes/healthRoutes'
 import teamRoutes from './routes/teamRoutes'
+import templateRoutes from './routes/templateRoutes'
 import userRoutes from './routes/userRoutes'
 
 const app = express()
@@ -26,6 +27,7 @@ app.use('/api/audit-logs', auditRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/teams', teamRoutes)
 app.use('/api/dashboard', dashboardRoutes)
+app.use('/api/templates', templateRoutes)
 
 app.use(notFoundHandler)
 app.use(errorHandler)
