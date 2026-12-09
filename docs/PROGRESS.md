@@ -2,7 +2,7 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-12.2, T-12.3, T-16.2, T-16.3, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-12.2, T-12.3, T-13.2, T-16.2, T-16.3, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
@@ -41,8 +41,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P13/P15 (Argo CD & Monitoring on kind; T-13.1 & P7 blocked on USER GitHub). **Last completed:** T-16.2. **Next task:** T-13.2, install Argo CD in `argocd` namespace.
-- **Tasks done:** 52 of 113. **Priorities done:** 9 of 17.
+- **Priority:** P15 (Monitoring and logging on kind). **Last completed:** T-13.2. **Next task:** T-15.1, install `kube-prometheus-stack` in `monitoring`.
+- **Tasks done:** 53 of 113. **Priorities done:** 9 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +57,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-13.2 Install Argo CD in the `argocd` namespace
+- Done: Added `argocd` namespace to `kubernetes/namespaces.yaml`, installed pinned Argo CD `v2.14.11` (`install.yaml`, server-side apply), and recorded pinned version in `docs/ARCHITECTURE.md` §2.
+- Files: `kubernetes/namespaces.yaml`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `kubectl get pods -n argocd` -> all 7 pods `1/1 Running`; `kubectl port-forward svc/argocd-server -n argocd 8080:443` -> `https://127.0.0.1:8080/` HTTP 200 and `POST /api/v1/session` authenticated `admin` (`HTTP 200`, `token_received: true`).
+- Decisions/ADRs: none
+- Notes for next session: T-13.1 & T-13.3..T-13.7 are blocked on USER `devops-deployments` repo; P14 is blocked on AWS/Terraform. Proceed to P15 (T-15.1 `kube-prometheus-stack` in `monitoring`).
 
 ### 2026-12-09: T-16.2 Kubernetes RBAC
 - Done: Created `kubernetes/rbac.yaml` defining scoped ServiceAccounts (`alpha-developer`, `beta-developer`), Roles, and RoleBindings per team namespace (`alpha-staging`, `alpha-production`, `beta-staging`, `beta-production`) with no `cluster-admin`, and applied it to kind.

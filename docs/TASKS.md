@@ -317,7 +317,7 @@ Completion: **GitOps deployment works.**
 - [ ] **T-13.1** `devops-deployments` repo (St17 17.1). **USER** creates the repo.
   - Decide PD-7 (the layout, and how Argo CD gets the chart).
   - **Done when:** the repo contains the staging values for both apps with the current SHA tags.
-- [ ] **T-13.2** Install Argo CD in the `argocd` namespace (Ph13 13.1, 13.2), pinned version.
+- [x] **T-13.2** Install Argo CD in the `argocd` namespace (Ph13 13.1, 13.2), pinned version.
   - **Done when:** all pods are ready, and `kubectl port-forward svc/argocd-server -n argocd 8080:443` opens https://localhost:8080 with a working login.
 - [ ] **T-13.3** Connect the repo (Ph13 13.3).
   - Use a read-only deploy key or a scoped credential.
