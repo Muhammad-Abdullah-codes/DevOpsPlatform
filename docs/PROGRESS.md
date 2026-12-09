@@ -2,12 +2,16 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-6.1, T-6.2, T-6.3, T-6.4
 - **Tasks skipped:**
   - T-3.1 (blocked: Docker Desktop daemon is stopped)
   - T-3.2 to T-3.5 (skipped: depends on T-3.1; T-3.2 also requires user approval of DATA_MODEL.md)
   - T-4.1 to T-4.6 (skipped: depends on T-3.1 / P3 PostgreSQL)
   - T-5.1 to T-5.6 (skipped: depends on T-3.1 / P3-P4)
+  - T-6.5 (skipped: depends on T-3.5 seeded `templates` table and P4 auth)
+  - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
+  - T-7.2 to T-7.7 (skipped: depends on T-7.1 and P3-P5)
+  - T-8.1 to T-8.3 (blocked: Docker Desktop daemon is stopped; cannot verify `docker build`/`docker run`)
 - **Blockers:**
   - **Docker Desktop daemon is not running** (`com.docker.service` is `Stopped`; `docker info` fails with `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`). Action needed: start Docker Desktop manually on Windows before running Docker Compose (P3), Docker builds (P8), or kind (P11).
   - **Missing local CLI tools:** `kind`, `helm`, `trivy`, `terraform`, and `aws` are not installed on PATH. Action needed: install them when ready for P10 (Trivy), P11-P12 (kind, Helm), and P14 (Terraform, AWS CLI).
@@ -30,8 +34,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P6 (Project templates; P3-P5 blocked by Docker Desktop daemon). **Last completed:** T-6.3. **Next task:** T-6.4, `services/projectGenerator.ts`.
-- **Tasks done:** 14 of 113. **Priorities done:** 2 of 17.
+- **Priority:** P9 (GitHub Actions CI; P3-P5, T-6.5, P7, P8 blocked/skipped). **Last completed:** T-6.4. **Next task:** T-9.1, Node template `.github/workflows/ci.yml`.
+- **Tasks done:** 15 of 113. **Priorities done:** 2 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** Docker Desktop daemon is stopped (blocks P3, P8, P11+ until started).
 - **Cloud resources running:** none.
@@ -46,6 +50,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-6.4 `services/projectGenerator.ts`
+- Done: Implemented `backend/src/services/projectGenerator.ts` with project name validation, filtered template copying, `{{TOKEN}}` replacement, unreplaced-placeholder check, and temp directory cleanup, plus Vitest tests in `projectGenerator.test.ts`.
+- Files: `backend/src/services/projectGenerator.ts`, `backend/src/services/projectGenerator.test.ts`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd backend; npx tsc --noEmit; npm test` -> 3 test files / 9 tests passed (4 new generator tests: invalid name rejected, unknown template rejected, Node and Python templates generated with 0 unreplaced placeholders and temp dirs deleted).
+- Decisions/ADRs: none
+- Notes for next session: T-6.5, P7, and P8 are blocked/skipped; proceed to T-9.1 (Node template `.github/workflows/ci.yml`).
 
 ### 2026-12-09: T-6.3 Template placeholders
 - Done: Decided PD-4 (`{{TOKEN}}` syntax: `{{PROJECT_NAME}}`, `{{PROJECT_DESCRIPTION}}`, `{{TEAM_NAME}}`, `{{ENVIRONMENT}}`), wrote proposed ADR 0011, documented placeholders in `docs/CONVENTIONS.md` §4, and added them to both templates.

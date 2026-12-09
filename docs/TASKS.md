@@ -160,7 +160,7 @@ Completion: **applications can be generated.**
 - [x] **T-6.3** Template placeholders.
   - Decide PD-4 and add the placeholders to both templates.
   - **Done when:** the placeholders are documented in CONVENTIONS §4, and both templates' tests still pass.
-- [ ] **T-6.4** `services/projectGenerator.ts` (Ph5 5.4).
+- [x] **T-6.4** `services/projectGenerator.ts` (Ph5 5.4).
   - It validates the name, copies the template to a temporary directory, replaces the placeholders and returns the project info.
   - **Done when:** Vitest shows an invalid name is rejected, the output contains no unreplaced placeholders, and the temporary directory is cleaned up.
 - [ ] **T-6.5** Template selection (Ph5 5.3).
