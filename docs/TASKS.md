@@ -389,7 +389,7 @@ Completion: **metrics and logs are available.**
 - [ ] **T-15.7** Logging views (St19 19.4, 19.5).
   - All application logs, per application, errors, warnings, by namespace, by application.
   - **Done when:** an error triggered in `customer-management` is found in Explore.
-- [ ] **T-15.8** `Monitoring.tsx`.
+- [x] **T-15.8** `Monitoring.tsx`.
   - **Done when:** the page links to the Grafana dashboards relevant to the user's team.
 
 ## P16: RBAC, environments and the two-team demonstration

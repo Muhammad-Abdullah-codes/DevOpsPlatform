@@ -2,14 +2,17 @@
 
 ## Autonomous run (Antigravity)
 
-- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-12.2, T-12.3, T-13.2, T-15.1, T-15.2, T-15.5, T-16.2, T-16.3, T-17.3, T-17.4, T-17.5
+- **Tasks completed:** T-1.1, T-1.2, T-1.3, T-1.4, T-1.5, T-1.6, T-2.1, T-2.2, T-2.3, T-2.4, T-2.5, T-3.1, T-3.2, T-3.3, T-3.4, T-3.5, T-4.1, T-4.2, T-4.3, T-4.4, T-4.5, T-4.6, T-5.1, T-5.2, T-5.3, T-5.4, T-5.5, T-5.6, T-6.1, T-6.2, T-6.3, T-6.4, T-6.5, T-8.1, T-8.2, T-8.3, T-9.1, T-9.2, T-10.1, T-11.1, T-11.2, T-11.3, T-11.4, T-11.5, T-12.1, T-12.2, T-12.3, T-13.2, T-15.1, T-15.2, T-15.5, T-15.8, T-16.2, T-16.3, T-17.3, T-17.4, T-17.5
 - **Tasks skipped:**
   - T-7.1 (blocked: USER — GitHub App creation and installation; PD-5)
   - T-7.2 to T-7.7 (skipped: depends on T-7.1)
   - T-9.3 to T-9.5 (skipped: depends on T-7.7 GitHub repos and GitHub Actions runs)
-  - T-10.2 to T-10.7 (blocked: GitHub Actions/GHCR push and USER branch protection)
-  - T-13.1 to T-13.7 (blocked: T-13.1 USER repo `devops-deployments`, GitHub/Argo CD)
+  - T-10.2 to T-10.7 (blocked: GitHub Actions/GHCR push and USER branch protection T-10.4)
+  - T-13.1, T-13.3 to T-13.7 (blocked: T-13.1 USER repo `devops-deployments`, GitHub/Argo CD)
   - T-14.1 to T-14.10 (blocked: T-14.1 USER AWS account, `terraform` and `aws` CLIs not installed, AWS/terraform apply forbidden in autonomous run)
+  - T-15.3, T-15.4, T-15.6, T-15.7 (deferred to next session: require PD-11 metrics library ADR, Grafana dashboard JSONs, and Loki/Alloy Helm installs)
+  - T-16.1, T-16.4 to T-16.11 (blocked/skipped: depend on P7 Projects API, P13 GitOps, P15 Loki/dashboards, and USER approvals for PD-12/PD-14/T-16.5)
+  - T-17.1, T-17.2 (skipped: depend on P7, P10, P13, P15-P16)
   - T-17.6 (blocked: PD-13 publishing target)
   - T-17.7 (blocked: USER — record onboarding demonstration)
   - T-17.8 to T-17.14 (blocked/skipped: user review/approvals, EKS demo, final recordings)
@@ -41,8 +44,8 @@
 
 ## Current state (keep it to 10 lines or fewer; overwrite each session)
 
-- **Priority:** P15 (Monitoring and logging on kind). **Last completed:** T-15.5. **Next task:** T-15.8, `Monitoring.tsx` (and remaining P15/P16 tasks).
-- **Tasks done:** 56 of 113. **Priorities done:** 9 of 17.
+- **Priority:** P7 (USER blocker T-7.1) & P15 (remaining local observability: T-15.3, T-15.4, T-15.6, T-15.7). **Last completed:** T-15.8. **Next task:** T-7.1 (USER: GitHub App) or T-15.3 (application metrics).
+- **Tasks done:** 57 of 113. **Priorities done:** 9 of 17.
 - **Foundation:** docs, Claude Code config and the empty folder structure were created on 2026-12-02 (`aa1f280`).
 - **Blockers:** USER GitHub/AWS tasks (T-7.1, T-13.1, P14).
 - **Cloud resources running:** none.
@@ -57,6 +60,13 @@
 - Decisions/ADRs: ...
 - Notes for next session: ...
 -->
+
+### 2026-12-09: T-15.8 `Monitoring.tsx`
+- Done: Implemented `frontend/src/pages/Monitoring.tsx` displaying team-scoped Grafana dashboard and Loki Explore links (`http://localhost:3001`, Admin sees all, Alpha sees Team Alpha, Beta sees Team Beta) and added RTL tests in `Monitoring.test.tsx`.
+- Files: `frontend/src/pages/Monitoring.tsx`, `frontend/src/pages/Monitoring.test.tsx`, `docs/TASKS.md`, `docs/PROGRESS.md`
+- Verification: `cd frontend; npm test; npm run build` -> 6 test files / 13 tests passed, TypeScript + Vite build succeeded.
+- Decisions/ADRs: none
+- Notes for next session: Review proposed ADRs 0008, 0010–0015; complete T-7.1 (USER GitHub App) to unblock P7/P9/P10/P13, and continue T-15.3/T-15.4/T-15.6/T-15.7 on the running kind cluster.
 
 ### 2026-12-09: T-15.5 Alerts
 - Done: Created `monitoring/prometheus/alert-rules.yaml` (`PrometheusRule` with all 6 alert rules: `ApplicationUnavailable`, `HighCPUUsage`, `HighMemoryUsage`, `PodRestarts`, `DeploymentFailure`, `HighErrorRate`) and applied to `monitoring`.
