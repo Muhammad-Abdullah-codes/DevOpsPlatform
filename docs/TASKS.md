@@ -67,7 +67,7 @@ Completion: **the APIs work.**
 Guide: St2 2.2, Ph4 4.4, 4.5. Requirements: FR-16, FR-18, FR-20 (storage).
 Completion: **data is saved and retrieved.**
 
-- [ ] **T-3.1** PostgreSQL in Docker Compose (ADR 0002).
+- [x] **T-3.1** PostgreSQL in Docker Compose (ADR 0002).
   - Create a root `docker-compose.yml` with a `postgres` service on 5432 and a named volume. Credentials come from the root `.env`, and the database is `devops_platform`. Pin the image version (PD-1).
   - **Done when:** `docker compose up -d` shows the service healthy in `docker compose ps`, and a test row survives `docker compose down` followed by `docker compose up -d` (without `-v`).
 - [ ] **T-3.2** Finalise the data model design (St2 2.2, Ph4 4.5).
